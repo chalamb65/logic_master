@@ -4,7 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Digi-Bridge Logic Master | Scroll to Skill</title>
+
 <link rel="stylesheet" href="assets/style.css">
+
+<!-- PWA configuration -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#101827">
 </head>
 <body>
 <header class="nav">
@@ -76,5 +81,17 @@
   <form method="dialog"><button class="btn">Close</button></form>
 </dialog>
 <script src="assets/app.js"></script>
+
+<!-- Register offline service worker -->
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js")
+      .then(() => console.log("PWA service worker registered!"))
+      .catch(error => console.error("Service worker error:", error));
+  });
+}
+</script>
+
 </body>
 </html>
