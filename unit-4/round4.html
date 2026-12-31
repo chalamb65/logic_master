@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4 | Logic Master</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/exam.css">
+</head>
+<body>
+<main class="wrap page" id="app"></main>
+<script>
+const UNIT = 4, ROUND = 4, MINUTES = 30;
+
+// Add your questions here. answer: 0 = A, 1 = B, 2 = C, 3 = D
+const mediumQuestions = [
+  {
+    id: 1,
+    question: "A student refuses to accept a claim until she has examined the reasons behind it. Which ability does she display?",
+    options: {
+      A: "Passive absorption of information",
+      B: "Critical evaluation of claims",
+      C: "Rote memorization of facts",
+      D: "Uncritical acceptance of authority"
+    },
+    answer: "B",
+    explanation: "Critical thinking involves identifying, analyzing, and evaluating arguments and truth claims before accepting them — exactly what this student does by examining reasons first."
+  },
+  {
+    id: 2,
+    question: "A speaker gives many details during a debate, but none of them bears on the main question. Which standard is being violated?",
+    options: {
+      A: "Precision",
+      B: "Completeness",
+      C: "Relevance",
+      D: "Consistency"
+    },
+    answer: "C",
+    explanation: "Relevance requires a logical connection between the information presented and the issue at hand. Details that do not bear on the question are irrelevant, however numerous."
+  },
+  {
+    id: 3,
+    question: "A person argues that a policy is good because 'everyone in the community supports it.' A critical thinker would identify the main weakness as:",
+    options: {
+      A: "The argument confuses popularity with truth",
+      B: "The argument uses overly precise language",
+      C: "The argument lacks sufficient emotional appeal",
+      D: "The argument contradicts its own conclusion"
+    },
+    answer: "A",
+    explanation: "Widespread acceptance does not establish truth. This reasoning reflects sociocentrism and treats popularity as evidence, which is a relevance failure."
+  },
+  {
+    id: 4,
+    question: "A student writes that 'the education system needs improvement' but never specifies what problem he means. Which standard should he address first?",
+    options: {
+      A: "Fairness",
+      B: "Consistency",
+      C: "Clarity",
+      D: "Logical correctness"
+    },
+    answer: "C",
+    explanation: "Clarity is a gateway standard. Before we can evaluate whether a claim is accurate or relevant, we must understand clearly what is being claimed."
+  },
+  {
+    id: 5,
+    question: "A person claims to value family above money but consistently works late and rarely sees family. This best illustrates:",
+    options: {
+      A: "Logical inconsistency",
+      B: "Practical inconsistency",
+      C: "Lack of precision",
+      D: "Lack of relevance"
+    },
+    answer: "B",
+    explanation: "Practical inconsistency involves saying one thing and doing another. The person's stated values conflict with his actual behavior."
+  },
+  {
+    id: 6,
+    question: "During a discussion, a participant raises an issue that has no logical connection to the topic. Which principle of a good argument is most directly violated?",
+    options: {
+      A: "The Structural Principle",
+      B: "The Relevance Principle",
+      C: "The Sufficiency Principle",
+      D: "The Acceptability Principle"
+    },
+    answer: "B",
+    explanation: "The Relevance Principle requires that premises provide some evidence for the conclusion. An unrelated issue provides no such support and distracts from the question."
+  },
+  {
+    id: 7,
+    question: "A person believes something simply because she badly wants it to be true. Which barrier to critical thinking is this?",
+    options: {
+      A: "Conformism",
+      B: "Egocentrism",
+      C: "Wishful thinking",
+      D: "Stereotyping"
+    },
+    answer: "C",
+    explanation: "Wishful thinking is believing something not because of good evidence but because one desires it to be true. Desire replaces evidence as the basis of belief."
+  },
+  {
+    id: 8,
+    question: "A student accepts a group decision only because everyone else agrees with it. This is an example of:",
+    options: {
+      A: "Egocentrism",
+      B: "Relativism",
+      C: "Conformism",
+      D: "Intellectual humility"
+    },
+    answer: "C",
+    explanation: "Conformism is following the crowd or conforming to group standards, often without independent thought. The student adopts the view because of the group, not the reasons."
+  },
+  {
+    id: 9,
+    question: "A person assumes every member of an ethnic group shares the same traits. Which barrier does this illustrate?",
+    options: {
+      A: "Stereotyping",
+      B: "Subjectivism",
+      C: "Conformism",
+      D: "Self-interested thinking"
+    },
+    answer: "A",
+    explanation: "Stereotyping judges individuals by group membership rather than by evidence about the individual. It is a bias that distorts fair judgment."
+  },
+  {
+    id: 10,
+    question: "A thinker provides an exact, detailed description of a problem instead of a vague general statement. Which standard is demonstrated?",
+    options: {
+      A: "Fairness",
+      B: "Precision",
+      C: "Consistency",
+      D: "Logical correctness"
+    },
+    answer: "B",
+    explanation: "Precision means being exact, accurate, and careful by paying close attention to details. The thinker insists on precise answers to precise questions."
+  },
+  {
+    id: 11,
+    question: "A person assumes her own society's values are superior to all others. This mainly reflects:",
+    options: {
+      A: "Egocentrism",
+      B: "Subjectivism",
+      C: "Sociocentrism",
+      D: "Cultural relativism"
+    },
+    answer: "C",
+    explanation: "Sociocentrism is group-centered thinking that gives excessive importance to one's own group. Assuming one's society is superior is a form of group bias."
+  },
+  {
+    id: 12,
+    question: "A debater tries to distract the audience by raising an irrelevant issue. This tactic violates which principle?",
+    options: {
+      A: "The Structural Principle",
+      B: "The Acceptability Principle",
+      C: "The Relevance Principle",
+      D: "The Rebuttal Principle"
+    },
+    answer: "C",
+    explanation: "The Relevance Principle requires premises to bear on the conclusion. Raising an irrelevant issue is a distraction tactic that provides no evidence for the conclusion."
+  },
+  {
+    id: 13,
+    question: "A student examines both supporting and opposing evidence before deciding. What does this show?",
+    options: {
+      A: "Self-interested thinking",
+      B: "Uncritical acceptance",
+      C: "Impartial investigation",
+      D: "Unwarranted assumption"
+    },
+    answer: "C",
+    explanation: "Critical thinking seeks an impartial investigation of data and facts, remaining not swayed by irrelevant emotions. Examining both sides shows this impartiality."
+  },
+  {
+    id: 14,
+    question: "A person changes an opinion after meeting convincing new evidence. This shows:",
+    options: {
+      A: "Willingness to revise judgments",
+      B: "Tendency to follow group opinion",
+      C: "Preference for comfortable beliefs",
+      D: "Reliance on first impressions"
+    },
+    answer: "A",
+    explanation: "Critical thinkers revise judgments when evidence reveals error. This is an application of the Fallibility Principle — accepting that one's view may be wrong."
+  },
+  {
+    id: 15,
+    question: "An explanation is detailed but leaves out an important side of the issue. Which standard is lacking?",
+    options: {
+      A: "Logical correctness",
+      B: "Relevance",
+      C: "Completeness",
+      D: "Precision"
+    },
+    answer: "C",
+    explanation: "Completeness calls for deep and thorough treatment of an issue. Leaving out an important side makes the treatment incomplete, however detailed the rest may be."
+  },
+  {
+    id: 16,
+    question: "A person notices only the facts that favor her own side. Which standard is most at risk?",
+    options: {
+      A: "Fairness",
+      B: "Clarity",
+      C: "Precision",
+      D: "Consistency"
+    },
+    answer: "A",
+    explanation: "Fairness requires freedom from distorting biases and preconceptions. Noticing only favorable facts is a bias that prevents treating all relevant viewpoints alike."
+  },
+  {
+    id: 17,
+    question: "A student argues: 'We should not allow calculators because students will become lazy.' Which principle is most directly violated?",
+    options: {
+      A: "The Structural Principle",
+      B: "The Sufficiency Principle",
+      C: "The Clarity Principle",
+      D: "The Rebuttal Principle"
+    },
+    answer: "B",
+    explanation: "The argument relies on an unwarranted causal assumption. Even if relevant, the reason is too weak to justify the conclusion — the Sufficiency Principle requires adequate weight."
+  },
+  {
+    id: 18,
+    question: "A speaker presents an argument but refuses to consider any counterarguments, dismissing critics as biased. Which principle is most clearly violated?",
+    options: {
+      A: "The Clarity Principle",
+      B: "The Precision Principle",
+      C: "The Rebuttal Principle",
+      D: "The Structural Principle"
+    },
+    answer: "C",
+    explanation: "The Rebuttal Principle requires anticipating and effectively addressing serious criticisms. Dismissing critics instead of their criticisms violates this obligation."
+  },
+  {
+    id: 19,
+    question: "A person says: 'I know my conclusion is right, but I can't explain why. I just feel it.' Which standard is most clearly lacking?",
+    options: {
+      A: "Precision only",
+      B: "Fairness only",
+      C: "Completeness only",
+      D: "Logical correctness"
+    },
+    answer: "D",
+    explanation: "Logical correctness requires drawing well-founded conclusions from beliefs held. A conclusion based on feeling alone lacks grounds and fails to follow from reasons."
+  },
+  {
+    id: 20,
+    question: "A student claims: 'This theory must be true because it is elegant and simple.' A critical thinker would most likely respond by noting:",
+    options: {
+      A: "Elegance does not establish truth",
+      B: "Simplicity always guarantees accuracy",
+      C: "The claim is irrelevant to the topic",
+      D: "The claim is logically inconsistent"
+    },
+    answer: "A",
+    explanation: "The text cites John Rawls: truth is the first virtue of systems of thought. A theory however elegant must be rejected if it is untrue — elegance is not evidence."
+  },
+  {
+    id: 21,
+    question: "A researcher finds a correlation between coffee drinking and longevity and concludes that coffee causes longer life. The main flaw is:",
+    options: {
+      A: "The premises are irrelevant to the conclusion",
+      B: "The conclusion is too modest to be useful",
+      C: "Correlation is confused with causation",
+      D: "The argument uses emotional language"
+    },
+    answer: "C",
+    explanation: "The argument moves from correlation to causation without justification. This violates logical correctness — the conclusion does not logically follow from the evidence."
+  },
+  {
+    id: 22,
+    question: "A person says: 'Everyone in my community believes X, so X must be true.' This reasoning is most vulnerable because:",
+    options: {
+      A: "It violates the Precision standard",
+      B: "It confuses popularity with truth",
+      C: "It fails the Completeness standard",
+      D: "It is logically inconsistent"
+    },
+    answer: "B",
+    explanation: "Popularity is not evidence of truth. The argument reflects sociocentrism and treats group acceptance as if it were a reason for the conclusion."
+  },
+  {
+    id: 23,
+    question: "A person argues: 'We should trust this medicine because it has been used for centuries.' A critical thinker would most likely note:",
+    options: {
+      A: "The argument is valid because tradition is reliable",
+      B: "The argument relies on an unwarranted assumption",
+      C: "The argument violates the Consistency standard",
+      D: "The argument is irrelevant to the question"
+    },
+    answer: "B",
+    explanation: "Longevity of use does not guarantee safety or efficacy. The argument assumes without good reason that tradition is evidence — an unwarranted assumption."
+  },
+  {
+    id: 24,
+    question: "A person says: 'I'm entitled to my opinion, so you can't criticize it.' A critical thinker would recognize this as:",
+    options: {
+      A: "A valid application of acceptability",
+      B: "A confusion between opinion and justification",
+      C: "A violation of the Precision standard",
+      D: "An example of intellectual humility"
+    },
+    answer: "B",
+    explanation: "Having an opinion is not the same as having a justified opinion. The Burden of Proof Principle requires the person making a questionable claim to provide evidence."
+  },
+  {
+    id: 25,
+    question: "A news article presents only evidence supporting one side and omits contradictory studies. This primarily violates:",
+    options: {
+      A: "The Precision standard",
+      B: "The Clarity standard",
+      C: "The Completeness standard",
+      D: "The Consistency standard"
+    },
+    answer: "C",
+    explanation: "Completeness requires addressing all important aspects of an issue. Omitting contradictory evidence makes the treatment one-sided and incomplete."
+  },
+  {
+    id: 26,
+    question: "A critical thinker finds that evidence on both sides of a claim is genuinely insufficient. According to the Suspension of Judgment Principle, she should:",
+    options: {
+      A: "Accept the more popular position",
+      B: "Reject both sides permanently",
+      C: "Withhold judgment for now",
+      D: "Choose the easiest view to defend"
+    },
+    answer: "C",
+    explanation: "The Suspension of Judgment Principle recommends withholding a decision when there is insufficient evidence to justify either alternative, while remaining open to future evidence."
+  },
+  {
+    id: 27,
+    question: "A speaker argues: 'Our company should adopt this policy because it worked at another company.' A critical thinker would most likely note:",
+    options: {
+      A: "The argument is structurally valid",
+      B: "The analogy may lack relevant similarities",
+      C: "The argument violates consistency",
+      D: "The argument uses the Rebuttal Principle"
+    },
+    answer: "B",
+    explanation: "The argument relies on an analogy. For the analogy to support the conclusion, the two companies must be relevantly similar — otherwise the premise is insufficient."
+  },
+  {
+    id: 28,
+    question: "A person says: 'I don't trust experts because they're always changing their minds.' A critical thinker would recognize this as:",
+    options: {
+      A: "A valid application of fallibility",
+      B: "A misunderstanding of fallibility",
+      C: "A violation of the Precision standard",
+      D: "An example of truth-seeking"
+    },
+    answer: "B",
+    explanation: "Fallibility means views may be wrong and should be revised with new evidence. Changing one's mind in light of evidence is a strength, not a weakness — the person misunderstands fallibility."
+  },
+  {
+    id: 29,
+    question: "Two witnesses give contradictory testimony about a traffic light. A critical thinker would recognize that:",
+    options: {
+      A: "Both witnesses must be lying",
+      B: "At least one claim must be false",
+      C: "The contradiction proves both unreliable",
+      D: "The testimony should be ignored"
+    },
+    answer: "B",
+    explanation: "Logic tells us that if beliefs are inconsistent, at least one must be false. But the Fallibility Principle reminds us both witnesses may sincerely believe what they report."
+  },
+  {
+    id: 30,
+    question: "A manager chooses a popular proposal over a well-supported but unpopular one because 'the team will be happier.' This is best identified as:",
+    options: {
+      A: "A valid use of acceptability",
+      B: "A failure of truth-seeking and conformism",
+      C: "A violation of relevance only",
+      D: "An example of perseverance"
+    },
+    answer: "B",
+    explanation: "The manager chooses popularity over evidence, violating the Truth-Seeking Principle and reflecting conformism — following the group rather than the strongest argument."
+  }
+];
+const QUESTIONS = mediumQuestions.map(x => {
+  const right = x.options[x.answer];
+  const options = Object.values(x.options);
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return {
+    q: x.question,
+    options,
+    answer: options.indexOf(right),
+    why: x.explanation,
+    source: "Unit 4"
+  };
+});
+</script>
+<script src="../assets/exam.js"></script>
+</body>
+</html>

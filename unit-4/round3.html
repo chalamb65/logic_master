@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4 | Logic Master</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/exam.css">
+</head>
+<body>
+<main class="wrap page" id="app"></main>
+<script>
+const UNIT = 4, ROUND = 3, MINUTES = 30;
+
+// Add your questions here. answer: 0 = A, 1 = B, 2 = C, 3 = D
+const rows = [
+["A student accepts a claim only after examining the reasons supporting it. Which ability is shown?","Critical thinking","Rote memorization","Creative imagination","Passive observation","Critical thinking evaluates claims and reasons before accepting them."],
+["Why should a critical thinker acknowledge personal limitations?","To stay watchful for possible errors","To avoid taking part in hard discussions","To protect opinions already held","To rely on other people's judgment","Critical thinkers admit what they do not know and watch for their own errors."],
+["A speaker gives many details, but none bears on the main question. Which standard is missing?","Relevance","Precision","Completeness","Consistency","Relevance requires a logical connection to the issue."],
+["Which situation best shows intellectual perseverance?","Still investigating after early attempts fail","Settling on the first explanation that fits","Setting a problem aside once it gets confusing","Repeating one view whenever it is challenged","Critical thinkers pursue truth despite obstacles and difficulties."],
+["The reasons for a conclusion are relevant and acceptable but too weak to justify it. Which principle is violated?","Sufficiency","Relevance","Structural","Acceptability","Reasons must be sufficient in number and weight."],
+["How does a critical thinker typically respond to disagreement?","Listens openly before judging the view","Looks at once for a way to refute it","Changes position to end the conflict quickly","Treats the criticism as a personal threat","Critical thinkers listen open-mindedly to opposing views."],
+["A person sees their own interests and ideas as more important than everyone else's. This illustrates:","Egocentrism","Sociocentrism","Conformism","Relativism","Egocentrism sees reality as centered on oneself."],
+["Which question would best improve the clarity of a vague claim?","What exactly do you mean by that?","Who else happens to agree with you?","How long have you believed that claim?","Why do so many people find it popular?","We must understand a claim before we can evaluate it."],
+["A person changes an opinion after meeting convincing new evidence. This shows:","Willingness to revise judgments","Tendency to follow group opinion","Preference for comfortable beliefs","Reliance on first impressions","Critical thinkers revise judgments when evidence reveals error."],
+["A student supports a group decision only because everyone else does. This is an example of:","Conformism","Egocentrism","Relativism","Wishful thinking","Conformism is following the crowd, often without thinking."],
+["Which standard asks whether a statement is factually true?","Accuracy","Precision","Relevance","Completeness","Accuracy concerns correct and true information."],
+["An explanation is detailed but leaves out an important side of the issue. Which standard is lacking?","Completeness","Logical correctness","Relevance","Precision","Completeness calls for deep and thorough treatment."],
+["Which behavior best represents fair-mindedness?","Weighing all relevant views alike","Favoring the view one already holds","Siding with whatever most people accept","Giving extra weight to one's own group","Fairness treats relevant viewpoints alike, without self-interest."],
+["A person takes a claim for granted without any good reason. This is:","An unwarranted assumption","A warranted assumption","A suspended judgment","A logically consistent belief","An unwarranted assumption is accepted without good reason."],
+["Which statement best describes the aim of critical thinking?","Reaching well-reasoned conclusions","Collecting as many facts as possible","Winning every argument with an opponent","Protecting one's long-held convictions","It aims at well-reasoned and justifiable conclusions."],
+["A person believes something because they badly want it to be true. Which barrier is this?","Wishful thinking","Sociocentrism","Stereotyping","Relativistic thinking","Wishful thinking lets desire replace evidence."],
+["Which action shows the standard of precision?","Stating the exact details of a problem","Describing a problem in broad general terms","Treating all viewpoints in the same way","Keeping every claim free of contradiction","Precision means being exact, with close attention to detail."],
+["A person assumes every member of an ethnic group has the same traits. This illustrates:","Stereotyping","Subjectivism","Conformism","Self-interested thinking","Stereotyping judges individuals by group membership."],
+["Why is clarity considered a gateway standard?","Unclear claims cannot be assessed","Clear claims are always accurate ones","Clarity removes the need for evidence","Clear wording makes arguments valid","If a statement is unclear, we cannot test its accuracy or relevance."],
+["A person assumes their own society's values are superior to all others. This mainly reflects:","Sociocentrism","Egocentrism","Subjectivism","Cultural relativism","Group bias is a form of sociocentrism."],
+["Which behavior is most typical of an uncritical thinker?","Clinging to a belief despite evidence","Deferring judgment when evidence is weak","Admitting the limits of what one knows","Reading carefully the views one rejects","Uncritical thinkers hold views steadfastly without weighing evidence."],
+["What does logical correctness mainly concern?","Whether conclusions follow from reasons","Whether premises are popular with listeners","Whether details are stated with exactness","Whether all sides of an issue are covered","It means drawing well-founded conclusions from beliefs."],
+["A student examines both supporting and opposing evidence before deciding. What does this show?","Impartial investigation","Self-interested thinking","Uncritical acceptance","Unwarranted assumption","Critical thinking seeks an impartial investigation of the facts."],
+["Which is a classroom benefit of critical thinking?","Evaluating arguments met in courses","Memorizing textbooks without any effort","Making difficult material instantly easy","Agreeing with each instructor's opinion","It helps students understand, evaluate and develop arguments."],
+["\"Every opinion is equally true for the person who holds it.\" This view is called:","Subjectivism","Sociocentrism","Egocentrism","Cultural relativism","Subjectivism says truth is a matter of individual opinion."],
+["Which situation best shows independent thinking?","Judging for oneself after weighing evidence","Adopting the conclusion of a trusted friend","Accepting the position an authority announces","Joining the majority to remain part of the group","Critical thinkers are not afraid to disagree with group opinion."],
+["What is the role of evidence in critical thinking?","To ground and test conclusions","To take the place of reasoning","To make opinions sound persuasive","To settle issues once and for all","Judgments should rest on evidence and be revised when it changes."],
+["A person notices only the facts that favor their own side. Which standard is most at risk?","Fairness","Clarity","Precision","Consistency","Fairness requires freedom from distorting bias."],
+["Which benefit of critical thinking relates to public life?","Supporting democratic decisions","Guaranteeing political agreement","Removing the need for public debate","Encouraging loyalty to one viewpoint","It helps citizens make informed and rational decisions."],
+["When is it usually right to suspend judgment?","When evidence is too weak either way","When a decision feels uncomfortable to make","When most people have not yet decided","When someone else holds a different view","Suspend judgment when no position is adequately supported."]
+];
+const QUESTIONS = rows.map(([q, right, a, b, c, why]) => {
+  const options = [right, a, b, c];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q, options, answer: options.indexOf(right), why, source: "Unit 4" };
+});
+</script>
+<script src="../assets/exam.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5 Round 3 | Logic Master</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/exam.css">
+</head>
+<body>
+<main class="wrap page" id="app"></main>
+<script>
+const UNIT = 5, ROUND = 3, MINUTES = 30;
+
+// Each row: question, CORRECT answer, three wrong answers, explanation.
+const rows = [
+["Every department in a university has qualified lecturers, so someone concludes the university as a whole must give excellent education.", "Composition", "Division", "Hasty generalization", "Weak analogy", "A trait of the parts is wrongly moved to the whole."],
+["A politician says his economic plan must work because famous actors and musicians back it.", "Unqualified authority", "Appeal to the people", "Appeal to vanity", "Ad hominem circumstantial", "Fame does not give expertise in economics."],
+["\"The new exam policy is unfair; the official who wrote it is a lazy, foolish man.\"", "Ad hominem abusive", "Ad hominem circumstantial", "Tu quoque", "Missing the point", "The official is belittled instead of the policy being examined."],
+["Results rose after a new principal arrived. A teacher credits him, ignoring other changes made that term.", "False cause", "Hasty generalization", "Slippery slope", "Weak analogy", "Timing alone does not show that he caused the rise."],
+["\"Have you stopped copying your classmates' assignments?\" No copying was ever shown.", "Complex question", "Begging the question", "False dichotomy", "Amphiboly", "The question smuggles in an unproven claim."],
+["\"Each part of this computer is cheap, so the whole computer must be cheap.\"", "Composition", "Division", "Equivocation", "Hasty generalization", "Many cheap parts can add up to a high price."],
+["\"This teaching method does not work, since nobody has proved that it raises marks.\"", "Appeal to ignorance", "Suppressed evidence", "False cause", "Begging the question", "Lack of proof is treated as disproof."],
+["\"Let students query one grade and they will defy every rule, until the university collapses.\"", "Slippery slope", "False dichotomy", "Appeal to force", "False cause chain", "The chain of events is not supported."],
+["A seller says a phone is reliable and omits test reports, known to him, showing frequent failure.", "Suppressed evidence", "Appeal to the people", "Hasty generalization", "Appeal to ignorance", "Key contrary evidence is left out."],
+["\"This university is very wealthy, so each of its students is wealthy.\"", "Division", "Composition", "Accident", "False cause", "A trait of the whole is wrongly moved to individuals."],
+["\"No one needs lessons to ride a bicycle, so no one needs lessons to program; both are skills.\"", "Weak analogy", "Composition", "Accident", "Hasty generalization", "Sharing the label \"skill\" does not make their learning needs alike."],
+["\"You do want to be one of us, don't you? Everyone who matters in class supports this policy.\"", "Appeal to the people", "Appeal to force", "Appeal to pity", "Ad hominem circumstantial", "The wish to belong replaces evidence."],
+["\"The exam is fair because its rules are fair, and the rules are fair because the exam is.\"", "Begging the question", "Complex question", "Equivocation", "Hasty generalization", "The reasoning goes in a circle."],
+["After poor service at three hospitals in one town, a student says all hospitals in the country are poor.", "Hasty generalization", "Composition", "False cause", "Begging the question", "The sample is too small and local."],
+["\"I'm sure you will agree the new policy is wise; staff who disagree rarely keep their jobs.\"", "Appeal to force", "Appeal to the people", "Appeal to pity", "Slippery slope", "A veiled threat stands in for reasons."],
+["\"Every candidate must sit the exam today, so Hana must too, though she is in hospital and formally excused.\"", "Accident", "Division", "Hasty generalization", "False dichotomy", "A general rule is applied to a case it was not meant to cover."],
+["\"Doctor, you tell me to stop drinking, but I saw you drunk last week, so your advice is wrong.\"", "Tu quoque", "Ad hominem circumstantial", "Red herring", "Straw man", "The doctor's conduct is used to reject his advice."],
+["\"You say our canteen food is unsafe. But think how many students the canteen employs part-time.\"", "Red herring", "Straw man", "Missing the point", "Appeal to pity", "The subject changes from food safety to jobs."],
+["The registrar wrote, \"Lecturers told students that they must register.\" A reader concludes it is the lecturers who must register.", "Amphiboly", "Equivocation", "Complex question", "Division", "\"They\" can refer to lecturers or students."],
+["\"Online exams are always unreliable: my internet failed during one last week.\"", "Hasty generalization", "False cause", "Suppressed evidence", "Begging the question", "One experience cannot support a universal claim."],
+["\"Either you accept this new fee in full, or you oppose the university's whole mission.\"", "False dichotomy", "Straw man", "Appeal to force", "Complex question", "Other positions are ignored."],
+["A: \"The library needs more books.\" B: \"So you would close the labs to buy books? That is absurd.\"", "Straw man", "Red herring", "False dichotomy", "Missing the point", "B attacks an exaggerated version of A's claim."],
+["\"Corruption has drained our offices and cost the public millions. Clearly, we should abolish all public offices.\"", "Missing the point", "Slippery slope", "Red herring", "Hasty generalization", "The premises support fighting corruption, not abolishing offices."],
+["\"Please give me an A. My father is ill and I will lose my scholarship without it.\"", "Appeal to pity", "Appeal to force", "Appeal to vanity", "False dichotomy", "Hardship is not evidence of the quality of the work."],
+["\"A bank keeps money safely. A river has a bank. So a river keeps money safely.\"", "Equivocation", "Amphiboly", "Weak analogy", "Composition", "\"Bank\" changes meaning."],
+["\"Our exam system measures ability well, since it is a system that accurately tests what students can do.\"", "Begging the question", "Appeal to ignorance", "Equivocation", "Hasty generalization", "The premise just restates the conclusion."],
+["\"Only students with real taste choose this college. You are no ordinary student, are you?\"", "Appeal to snobbery", "Appeal to vanity", "Bandwagon", "Appeal to ignorance", "It appeals to the wish to stand above others."],
+["\"The Royal Society is over 300 years old. Merid is a member, so Merid is over 300 years old.\"", "Division", "Composition", "Accident", "Equivocation", "A trait of the group as a whole is given to a member."],
+["Marks rose after a study app arrived, so the app is credited. Which fact would most weaken this?", "Free tutoring began in the same month", "A popular lecturer recommended the app", "Most students said they enjoyed the app", "Many other colleges have bought the app", "Tutoring offers another explanation for the rise."],
+["\"Traffic deaths fell this year. We painted the police cars blue in January, so blue paint saves lives.\"", "Post hoc false cause", "Oversimplified cause", "Weak analogy", "Appeal to ignorance", "It infers cause merely from what came first."]
+];
+
+const QUESTIONS = rows.map(([q, right, a, b, c, why]) => {
+  const options = [right, a, b, c];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q, options, answer: options.indexOf(right), why, source: "Chapter 5" };
+});
+</script>
+<script src="../assets/exam.js"></script>
+</body>
+</html>

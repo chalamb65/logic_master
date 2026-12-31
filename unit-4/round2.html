@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4 Round 2 | Logic Master</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/exam.css">
+</head>
+<body>
+<main class="wrap page" id="app"></main>
+<script>
+const UNIT = 4, ROUND = 2, MINUTES = 30;
+
+// Each row: question, CORRECT answer, three wrong answers, explanation.
+// The choices are shuffled automatically.
+const basicQuestionsRound2 = [
+  {
+    id: 1,
+    question: "In the term 'critical thinking,' what does 'critical' most precisely mean?",
+    options: {
+      A: "Finding fault with other people's ideas",
+      B: "Exercising skilled judgment or observation",
+      C: "Rejecting every established authority",
+      D: "Thinking negatively about arguments"
+    },
+    answer: "B",
+    explanation: "In this context 'critical' does not mean fault-finding. It means involving or exercising skilled judgment or observation — thinking clearly and intelligently about claims."
+  },
+  {
+    id: 2,
+    question: "Critical thinking is best defined as a wide range of:",
+    options: {
+      A: "Memorized facts recalled quickly on tests",
+      B: "Cognitive skills and intellectual dispositions",
+      C: "Emotional reactions to confusing ideas",
+      D: "Social habits learned from the group"
+    },
+    answer: "B",
+    explanation: "The text defines critical thinking as the cognitive skills and intellectual dispositions needed to identify, analyze, and evaluate arguments and truth claims."
+  },
+  {
+    id: 3,
+    question: "According to the chapter, the aim of critical thinking is to arrive at:",
+    options: {
+      A: "Popular conclusions accepted by most people",
+      B: "Fast decisions made without reflection",
+      C: "Well-reasoned and justifiable conclusions",
+      D: "Emotionally satisfying answers to problems"
+    },
+    answer: "C",
+    explanation: "Critical thinking aims at conclusions that are well-reasoned, considered, and justifiable — not merely popular or emotionally comfortable."
+  },
+  {
+    id: 4,
+    question: "What does 'meta-cognition' mean in critical thinking?",
+    options: {
+      A: "Thinking carefully about one's own thinking",
+      B: "Memorizing theories about the human mind",
+      C: "Thinking mainly about other people's motives",
+      D: "Avoiding reflection to save time and effort"
+    },
+    answer: "A",
+    explanation: "Meta-cognition is 'thinking about one's thinking.' Richard Paul emphasizes it as the realistic way to improve one's critical thinking ability."
+  },
+  {
+    id: 5,
+    question: "Which term emphasizes the positive, imaginative side of critical thinking?",
+    options: {
+      A: "Passive thinking",
+      B: "Rote thinking",
+      C: "Criticocreative thinking",
+      D: "Conformist thinking"
+    },
+    answer: "C",
+    explanation: "'Criticocreative' combines critical and creative to stress that good evaluation requires imagining alternatives, possibilities, and other viewpoints."
+  },
+  {
+    id: 6,
+    question: "A 'standard of critical thinking' refers to:",
+    options: {
+      A: "A grade teachers assign to student essays",
+      B: "A rule that applies only to scientists",
+      C: "A condition or level thinking must meet",
+      D: "A synonym for a personal opinion"
+    },
+    answer: "C",
+    explanation: "A standard of critical thinking is a condition or level that thinking should meet to be considered normal and acceptable — such as clarity, accuracy, or fairness."
+  },
+  {
+    id: 7,
+    question: "Which standard concerns clear understanding and expression free of vagueness?",
+    options: {
+      A: "Clarity",
+      B: "Precision",
+      C: "Relevance",
+      D: "Fairness"
+    },
+    answer: "A",
+    explanation: "Clarity means understanding concepts clearly and expressing them without obscurity or vagueness. It is called a gateway standard because unclear claims cannot be evaluated."
+  },
+  {
+    id: 8,
+    question: "Which standard concerns being exact, accurate, and careful with details?",
+    options: {
+      A: "Completeness",
+      B: "Precision",
+      C: "Consistency",
+      D: "Relevance"
+    },
+    answer: "B",
+    explanation: "Precision is a matter of being exact and careful. It requires insisting on precise answers to precise questions rather than settling for vague generalities."
+  },
+  {
+    id: 9,
+    question: "Which standard concerns having correct and true information?",
+    options: {
+      A: "Clarity",
+      B: "Relevance",
+      C: "Accuracy",
+      D: "Fairness"
+    },
+    answer: "C",
+    explanation: "Accuracy is about correct information. The text compares it to 'garbage in, garbage out' — decisions based on false information are likely to be bad decisions."
+  },
+  {
+    id: 10,
+    question: "Which standard asks whether an idea has a logical connection to the issue?",
+    options: {
+      A: "Precision",
+      B: "Relevance",
+      C: "Accuracy",
+      D: "Completeness"
+    },
+    answer: "B",
+    explanation: "Relevance is a question of connections. Only points that bear on the issue should be raised; irrelevant points distract from the question at hand."
+  },
+  {
+    id: 11,
+    question: "Which standard concerns always behaving in the same way or holding the same standards?",
+    options: {
+      A: "Clarity",
+      B: "Fairness",
+      C: "Consistency",
+      D: "Precision"
+    },
+    answer: "C",
+    explanation: "Consistency is the quality of always behaving in the same way or holding the same opinions. If beliefs are inconsistent, at least one of them must be false."
+  },
+  {
+    id: 12,
+    question: "Which standard requires drawing well-founded conclusions from the beliefs we hold?",
+    options: {
+      A: "Logical correctness",
+      B: "Relevance",
+      C: "Accuracy",
+      D: "Clarity"
+    },
+    answer: "A",
+    explanation: "Logical correctness means reasoning correctly — drawing conclusions that logically follow from the beliefs we hold, without contradiction."
+  },
+  {
+    id: 13,
+    question: "Which standard prefers deep and thorough thinking over shallow and superficial thinking?",
+    options: {
+      A: "Precision",
+      B: "Consistency",
+      C: "Relevance",
+      D: "Completeness"
+    },
+    answer: "D",
+    explanation: "Completeness favors deep, thorough treatment of an issue over shallow, superficial thinking — covering the important aspects rather than only some of them."
+  },
+  {
+    id: 14,
+    question: "Which standard demands open-minded, impartial thinking free of distorting bias?",
+    options: {
+      A: "Fairness",
+      B: "Clarity",
+      C: "Accuracy",
+      D: "Logical correctness"
+    },
+    answer: "A",
+    explanation: "Fairness requires treating all relevant viewpoints alike, without reference to one's own feelings or interests. Basic fair-mindedness is essential to a critical thinker."
+  },
+  {
+    id: 15,
+    question: "A good argument is best described as:",
+    options: {
+      A: "Any statement spoken loudly and confidently",
+      B: "A disagreement between two or more people",
+      C: "Claims where one supports the truth of another",
+      D: "A list of facts presented without conclusion"
+    },
+    answer: "C",
+    explanation: "A good argument consists of two or more claims, one or more of which supports or provides evidence for the truth or merit of another claim, the conclusion."
+  },
+  {
+    id: 16,
+    question: "Which principle requires an argument to be properly formed without contradictory premises?",
+    options: {
+      A: "The Structural Principle",
+      B: "The Relevance Principle",
+      C: "The Acceptability Principle",
+      D: "The Sufficiency Principle"
+    },
+    answer: "A",
+    explanation: "The Structural Principle requires a well-formed argument: premises must not contradict each other, contradict the conclusion, or assume the conclusion's truth."
+  },
+  {
+    id: 17,
+    question: "Which principle requires reasons whose truth provides evidence for the conclusion?",
+    options: {
+      A: "The Structural Principle",
+      B: "The Rebuttal Principle",
+      C: "The Relevance Principle",
+      D: "The Sufficiency Principle"
+    },
+    answer: "C",
+    explanation: "The Relevance Principle requires that premises be relevant — their acceptance must provide some reason to believe, or bear on, the truth or merit of the conclusion."
+  },
+  {
+    id: 18,
+    question: "Which principle requires reasons likely to be accepted by a mature, rational person?",
+    options: {
+      A: "The Relevance Principle",
+      B: "The Acceptability Principle",
+      C: "The Structural Principle",
+      D: "The Sufficiency Principle"
+    },
+    answer: "B",
+    explanation: "The Acceptability Principle requires reasons a rational person would accept in light of all relevant evidence. 'Acceptable' is preferred over 'true' because absolute truth is hard to establish."
+  },
+  {
+    id: 19,
+    question: "Which principle requires reasons sufficient in number and weight to justify the conclusion?",
+    options: {
+      A: "The Sufficiency Principle",
+      B: "The Acceptability Principle",
+      C: "The Relevance Principle",
+      D: "The Rebuttal Principle"
+    },
+    answer: "A",
+    explanation: "The Sufficiency Principle requires relevant and acceptable reasons that together are sufficient in number and weight to justify accepting the conclusion."
+  },
+  {
+    id: 20,
+    question: "Which principle requires an effective rebuttal to anticipated serious criticisms?",
+    options: {
+      A: "The Structural Principle",
+      B: "The Sufficiency Principle",
+      C: "The Rebuttal Principle",
+      D: "The Acceptability Principle"
+    },
+    answer: "C",
+    explanation: "The Rebuttal Principle requires anticipating and effectively refuting or blunting the strongest criticisms against one's argument and the position it supports."
+  },
+  {
+    id: 21,
+    question: "Which principle requires participants to accept that their own view may be wrong?",
+    options: {
+      A: "The Truth-Seeking Principle",
+      B: "The Fallibility Principle",
+      C: "The Resolution Principle",
+      D: "The Burden of Proof Principle"
+    },
+    answer: "B",
+    explanation: "The Fallibility Principle requires each participant to accept that he or she is fallible — that one's initial view may not be the most defensible position on the question."
+  },
+  {
+    id: 22,
+    question: "Which principle requires participants to earnestly search for the truth or most defensible position?",
+    options: {
+      A: "The Fallibility Principle",
+      B: "The Clarity Principle",
+      C: "The Truth-Seeking Principle",
+      D: "The Rebuttal Principle"
+    },
+    answer: "C",
+    explanation: "The Truth-Seeking Principle commits participants to earnestly searching for truth, examining alternative positions seriously, and allowing objections to be raised."
+  },
+  {
+    id: 23,
+    question: "Which principle requires a position to be expressed in understandable language?",
+    options: {
+      A: "The Fallibility Principle",
+      B: "The Burden of Proof Principle",
+      C: "The Resolution Principle",
+      D: "The Clarity Principle"
+    },
+    answer: "D",
+    explanation: "The Clarity Principle requires positions, arguments, and criticisms to be expressed in understandable language without confusion or ambiguity."
+  },
+  {
+    id: 24,
+    question: "Which principle places the responsibility for evidence on the person making a questionable claim?",
+    options: {
+      A: "The Burden of Proof Principle",
+      B: "The Principle of Charity",
+      C: "The Sufficiency Principle",
+      D: "The Fallibility Principle"
+    },
+    answer: "A",
+    explanation: "The Burden of Proof Principle holds that the person making a questionable claim is generally responsible for providing supporting reasons and evidence when required."
+  },
+  {
+    id: 25,
+    question: "Which principle says an issue is settled when one position has a sufficiently strong argument?",
+    options: {
+      A: "The Rebuttal Principle",
+      B: "The Acceptability Principle",
+      C: "The Fallibility Principle",
+      D: "The Resolution Principle"
+    },
+    answer: "D",
+    explanation: "The Resolution Principle states that an issue is settled when one position is supported by a structurally sound argument with relevant, acceptable, sufficient reasons and effective rebuttals."
+  },
+  {
+    id: 26,
+    question: "What are the two kinds of inconsistency the text identifies?",
+    options: {
+      A: "Clear and vague inconsistency",
+      B: "Logical and practical inconsistency",
+      C: "Popular and unpopular inconsistency",
+      D: "True and false inconsistency"
+    },
+    answer: "B",
+    explanation: "The text distinguishes logical inconsistency (believing contradictory things about a matter) from practical inconsistency (saying one thing and doing another)."
+  },
+  {
+    id: 27,
+    question: "Logical inconsistency means:",
+    options: {
+      A: "Saying one thing and doing another",
+      B: "Being unclear in written language",
+      C: "Holding contradictory beliefs about a matter",
+      D: "Changing one's mind with new evidence"
+    },
+    answer: "C",
+    explanation: "Logical inconsistency involves saying or believing inconsistent things about a particular matter — things that cannot all be true together."
+  },
+  {
+    id: 28,
+    question: "Practical inconsistency means:",
+    options: {
+      A: "Holding two contradictory beliefs",
+      B: "Saying one thing and doing another",
+      C: "Failing to define key terms",
+      D: "Drawing an invalid inference"
+    },
+    answer: "B",
+    explanation: "Practical inconsistency involves saying one thing and doing another — for example, claiming family is most important while rarely spending time with family."
+  },
+  {
+    id: 29,
+    question: "In critical thinking, 'self-deception' refers to:",
+    options: {
+      A: "Intentionally lying to other people",
+      B: "Refusing ever to change one's mind",
+      C: "Being overly harsh on oneself",
+      D: "Not noticing one's words conflict with deeds"
+    },
+    answer: "D",
+    explanation: "The text describes self-deception as the remarkable human capacity to fail to notice that one's words conflict with one's deeds — an unconscious practical inconsistency."
+  },
+  {
+    id: 30,
+    question: "Why is clarity called a 'gateway standard'?",
+    options: {
+      A: "It is the easiest standard to achieve",
+      B: "It applies only to written communication",
+      C: "Unclear claims cannot be evaluated",
+      D: "It is more important than all others"
+    },
+    answer: "C",
+    explanation: "Clarity is a gateway standard because if a statement is unclear, we cannot determine whether it is accurate or relevant — we do not yet know what it is saying."
+  }
+];
+
+
+const QUESTIONS = basicQuestionsRound2.map(x => {
+  const right = x.options[x.answer];
+  const options = Object.values(x.options);
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return {
+    q: x.question,
+    options,
+    answer: options.indexOf(right),
+    why: x.explanation,
+    source: "Unit 4"
+  };
+});
+</script>
+<script src="../assets/exam.js"></script>
+</body>
+</html>

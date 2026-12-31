@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5 Round 5 | Logic Master</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/exam.css">
+<style>
+#q p[role=status]{white-space:pre-line;background:#2457ff14;border-left:5px solid var(--blue);border-radius:10px;padding:14px 16px;line-height:1.7}
+.review p{white-space:pre-line}
+</style>
+<style>
+body{background:radial-gradient(circle at top,#7c4dff26,transparent 55%),var(--bg)}
+#app::before{content:"★ Advanced Challenge · Unit 5";display:block;text-align:center;color:#fff;font-weight:700;padding:14px;border-radius:12px;margin-bottom:18px;background:linear-gradient(120deg,#0b1f4d,#6d35d8)}
+#app .box{box-shadow:0 12px 30px #0b1f4d1f}
+#q h3{font-size:1.3rem;margin:8px 0 6px}
+#app .opt{border-radius:12px;transition:transform .15s}
+#app .opt:not(:disabled):hover{transform:translateX(5px);border-color:#7c4dff}
+#q p[role=status]{white-space:pre-line;border-left-color:#7c4dff;background:#7c4dff17}
+@media(prefers-reduced-motion:reduce){#app .opt{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap page" id="app"></main>
+<script>
+const UNIT = 5, ROUND = 5, MINUTES = 30;
+
+// Each row: question, CORRECT answer, three wrong answers, explanation.
+const rows = [
+["Each member of a research team is highly qualified and well published. So the team's final conclusion must be correct.", "Composition", "Division", "Unqualified authority", "Hasty generalization", "💡 Individual qualifications do not pass automatically to a joint conclusion."],
+["\"Either you support this security policy or you support the criminals. There is no middle position.\"", "False dichotomy", "Straw man", "Missing the point", "Appeal to force", "💡 One can oppose both the policy and crime."],
+["\"A world-famous literature professor says this economic theory is correct, so it is.\"", "Unqualified authority", "Appeal to the people", "Begging the question", "Ad hominem circumstantial", "💡 Expertise in literature is not expertise in economics."],
+["\"Experts designed our system, so it cannot fail. Anyone who doubts it just does not understand engineering.\" What is the strongest criticism?", "Critics are dismissed while their evidence is ignored", "Experts are assumed to be dishonest about their work", "A trait of the whole system is passed to each part", "Two choices are treated as the only ones available", "💡 Calling doubters ignorant does not show that the system is reliable."],
+["Tutorial attenders get higher grades. A researcher says tutorials are the only reason.", "Oversimplified cause", "Post hoc false cause", "Appeal to ignorance", "Accident", "💡 Motivation and prior preparation may also matter."],
+["\"Why trust the lecturer's account of academic honesty? He once handed in work late.\"", "Ad hominem abusive", "Appeal to pity", "Red herring", "Appeal to snobbery", "💡 A past lapse is used to belittle him instead of testing his account."],
+["\"Question one exam rule and soon students will question lecturers, then management, then reject all authority.\"", "Slippery slope", "Hasty generalization", "Suppressed evidence", "Appeal to force", "💡 No link in the chain is established."],
+["\"Each student can pass through this door easily, so the whole class can pass through it together easily.\"", "Composition", "Division", "False cause", "Appeal to the people", "💡 What each can do alone, all may not be able to do at once."],
+["\"Road accidents rose after the new mayor took office, so his policies caused the rise.\"", "Post hoc false cause", "Oversimplified cause", "Weak analogy", "Appeal to pity", "💡 Coming after is not the same as being caused by."],
+["\"Have you stopped using forbidden materials in exams?\" What is wrong with this question?", "It presumes a fact that was never shown", "It relies on an authority with no expertise", "It moves a trait from a whole to its parts", "It rests on a sample that is far too small", "💡 This is a complex question: yes or no both accept the hidden claim."],
+["\"Most people in our city believe taking big risks pays off, so it must be the right choice.\"", "Appeal to the people", "Unqualified authority", "Hasty generalization", "Begging the question", "💡 Popular belief does not establish truth."],
+["\"Every page of this report is easy to follow, so the whole report is easy to follow.\" Which assessment is best?", "Composition: a trait of the parts is moved to the whole", "Division: a trait of the whole is moved to every part", "Equivocation: the word \"follow\" is used in two senses", "False cause: the pages are said to cause understanding", "💡 Links between sections may still make the report hard."],
+["\"Everyone who opposes this policy is selfish. My lecturer opposes it. So she is selfish.\" What is the key weakness?", "A valid form rests on an unsupported first premise", "A general rule is drawn from too small a sample", "A key word changes its meaning between premises", "A trait of a whole is passed on to one of its parts", "💡 If the premises were true the conclusion would follow; the first premise is what needs support."],
+["\"No one has proved that the university reform will fail, so it will succeed.\"", "Appeal to ignorance", "Begging the question", "Appeal to pity", "Weak analogy", "💡 Lack of disproof is not proof."],
+["\"Democracy needs freedom. Freedom is doing whatever you like. So democracy needs everyone to do as they like.\"", "Equivocation", "Amphiboly", "Division", "Suppressed evidence", "💡 \"Freedom\" shifts from civic liberty to having no limits."],
+["\"Don't complain about the attendance rule. Think of the classrooms, power and lecturers we provide.\"", "Red herring", "False dichotomy", "Appeal to force", "Hasty generalization", "💡 The issue moves from the rule to gratitude."],
+["\"Killing is against the law, so a woman who killed an attacker purely to save her life must be punished.\"", "Accident", "Division", "Composition", "False cause", "💡 A general rule ignores the special case of self-defence."],
+["\"Every serious expert supports the project,\" says an official who knows that several leading experts oppose it.", "Suppressed evidence", "Unqualified authority", "Appeal to the people", "Complex question", "💡 Known contrary evidence is left out."],
+["\"The university is widely respected, so every one of its departments is respected.\"", "Division", "Composition", "Unqualified authority", "Weak analogy", "💡 The whole's reputation need not belong to each part."],
+["\"Those who say social media harms study are just afraid of technology, so reject their argument.\"", "Ad hominem circumstantial", "Ad hominem abusive", "Appeal to the people", "Missing the point", "💡 Their supposed state of mind replaces their evidence."],
+["\"Students who study long hours often score high. So anyone who studies long hours will certainly score high.\" What is the central weakness?", "The conclusion claims more than the evidence gives", "A key phrase is used with two different meanings", "An opposing speaker is attacked instead of answered", "The premise simply restates the conclusion in new words", "💡 \"Often\" cannot support \"certainly\"."],
+["\"The new exam system is unfair because it is not fair to students.\"", "Begging the question", "Appeal to ignorance", "Weak analogy", "Hasty generalization", "💡 The premise only repeats the conclusion."],
+["\"Dawit is a good footballer. Every footballer is a person. So Dawit is a good person.\"", "Equivocation", "Division", "Weak analogy", "Appeal to snobbery", "💡 \"Good\" moves from skill to moral character."],
+["\"You tell us not to use phones in class, yet you checked yours yesterday. So your advice is wrong.\"", "Tu quoque", "Straw man", "Red herring", "Appeal to pity", "💡 Hypocrisy does not make the advice false."],
+["\"A university is like a factory. Factories reject faulty goods, so universities should expel weak students.\"", "Weak analogy", "Composition", "False dichotomy", "Accident", "💡 Students can learn and improve; faulty goods cannot."],
+["The memo read, \"The dean met the lecturer in her office.\" A reader concludes that the dean has no office of her own.", "Amphiboly", "Equivocation", "Missing the point", "Composition", "💡 \"Her\" could mean either person."],
+["A: \"Some lectures could be online.\" B: \"So you want the campus closed and teachers fired?\"", "Straw man", "Slippery slope", "False dichotomy", "Red herring", "💡 B attacks a much stronger claim than A made."],
+["Two universities improved after adopting online exams, so a researcher says every university will.", "Hasty generalization", "Weak analogy", "Division", "Begging the question", "💡 Two cases cannot support a claim about all."],
+["\"Citizens must obey just laws. This rule is a law. So citizens must obey it.\" What must be settled first?", "Whether this particular rule is in fact just", "Whether most citizens happen to support it", "Whether a respected person wrote the rule", "Whether the rule is popular with students", "💡 The first premise covers only just laws."],
+["\"Its supporters only guard their jobs. And if we adopt it, our reputation will go, then the whole system.\" Which analysis is best?", "A personal attack combined with a slippery slope", "An appeal to force combined with a false dilemma", "A composition error combined with a division error", "A sound argument with two independent reasons", "💡 Motives are attacked, then an unsupported chain is predicted."]
+];
+
+const QUESTIONS = rows.map(([q, right, a, b, c, why]) => {
+  const options = [right, a, b, c];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q, options, answer: options.indexOf(right), why, source: "Chapter 5" };
+});
+</script>
+<script src="../assets/exam.js"></script>
+</body>
+</html>

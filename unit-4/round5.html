@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4 | Logic Master</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/exam.css">
+</head>
+<body>
+<main class="wrap page" id="app"></main>
+<script>
+const UNIT = 4, ROUND = 5, MINUTES = 30;
+
+// Add your questions here. answer: 0 = A, 1 = B, 2 = C, 3 = D
+// <script>
+const advancedQuestionsUnit4 = [
+  {
+    id: 1,
+    question: "Ato Bekele presents a clear, precise, and well-evidenced argument. His opponent, W/ro Alemitu, responds by saying: 'You only believe that because you studied abroad.' A critical thinker would identify her response as failing which principle most directly?",
+    options: {
+      A: "The Clarity Principle",
+      B: "The Sufficiency Principle",
+      C: "The Structural Principle",
+      D: "The Rebuttal Principle"
+    },
+    answer: "D",
+    explanation: "The Rebuttal Principle requires engaging with the criticism or argument itself. Attacking the arguer's background instead of addressing the argument fails to provide an effective rebuttal and violates this principle."
+  },
+  {
+    id: 2,
+    question: "A manager insists on teamwork and collaboration. Yet when important decisions are made, he does not consult his team and decides alone. Which barrier to critical thinking does this best illustrate?",
+    options: {
+      A: "Lack of accuracy",
+      B: "Inconsistency between words and deeds",
+      C: "Lack of precise knowledge",
+      D: "Excessive clarity about his role"
+    },
+    answer: "B",
+    explanation: "The manager says one thing (teamwork) and does another (decides alone). This is practical inconsistency — a barrier where stated values conflict with actual behavior, undermining critical thinking."
+  },
+  {
+    id: 3,
+    question: "A student argues: 'Everyone in my dorm believes the new policy is unfair, so it must be unfair.' A critical thinker would identify the main problem as:",
+    options: {
+      A: "The argument uses overly precise language",
+      B: "The argument lacks sufficient emotional appeal",
+      C: "The argument confuses popularity with truth",
+      D: "The argument contradicts its own conclusion"
+    },
+    answer: "C",
+    explanation: "Widespread belief in a small group does not establish truth. This reflects sociocentrism and treats group acceptance as evidence, violating the Relevance Principle because popularity is not relevant to truth."
+  },
+  {
+    id: 4,
+    question: "A speaker gives a long list of statistics, but none of them relates to the question being debated. Which standard of critical thinking is most directly violated?",
+    options: {
+      A: "Precision",
+      B: "Relevance",
+      C: "Completeness",
+      D: "Consistency"
+    },
+    answer: "B",
+    explanation: "Relevance requires a logical connection between information and the issue. Statistics that do not bear on the question are irrelevant, however numerous or precise they may be."
+  },
+  {
+    id: 5,
+    question: "A person says: 'I know my conclusion is correct, but I cannot explain why. I just feel it.' Which standard of critical thinking is most clearly lacking?",
+    options: {
+      A: "Precision only",
+      B: "Fairness only",
+      C: "Logical correctness",
+      D: "Completeness only"
+    },
+    answer: "C",
+    explanation: "Logical correctness requires drawing well-founded conclusions from beliefs held. A conclusion based on feeling alone lacks grounds and does not follow from reasons."
+  },
+  {
+    id: 6,
+    question: "A student refuses to change her opinion even after hearing a better-supported argument. She says: 'My mind is made up.' Which principle of critical thinking is she violating?",
+    options: {
+      A: "The Fallibility Principle",
+      B: "The Clarity Principle",
+      C: "The Burden of Proof Principle",
+      D: "The Resolution Principle"
+    },
+    answer: "A",
+    explanation: "The Fallibility Principle requires accepting that one's initial view may be wrong. Refusing to change even when a better argument is heard shows she does not accept her own fallibility."
+  },
+  {
+    id: 7,
+    question: "A person argues: 'We should not teach philosophy because it is difficult.' A critical thinker would note that this argument:",
+    options: {
+      A: "Is structurally sound but fails the Rebuttal Principle",
+      B: "Violates the Accuracy standard because philosophy is easy",
+      C: "Leaves out a key shaky premise that difficulty means uselessness",
+      D: "Is irrelevant to the discussion"
+    },
+    answer: "C",
+    explanation: "The argument assumes without stating it that difficult subjects should not be taught. That suppressed premise is shaky and unargued — the argument leaves out a key premise needed to support the conclusion."
+  },
+  {
+    id: 8,
+    question: "A person says: 'I don't trust experts because they are always changing their minds.' A critical thinker would recognize this as:",
+    options: {
+      A: "A valid application of fallibility",
+      B: "A misunderstanding of fallibility",
+      C: "A violation of the Precision standard",
+      D: "An example of truth-seeking"
+    },
+    answer: "B",
+    explanation: "Fallibility means views may be wrong and should be revised with new evidence. Changing one's mind in light of evidence is a strength, not a weakness. The person misunderstands fallibility."
+  },
+  {
+    id: 9,
+    question: "A manager chooses a popular proposal over a well-supported but unpopular one because 'the team will be happier.' Which diagnosis is most accurate?",
+    options: {
+      A: "A valid use of acceptability",
+      B: "A failure of truth-seeking and conformism",
+      C: "A violation of relevance only",
+      D: "An example of perseverance"
+    },
+    answer: "B",
+    explanation: "The manager chooses popularity over evidence, violating the Truth-Seeking Principle and reflecting conformism — following the group rather than the strongest argument."
+  },
+  {
+    id: 10,
+    question: "A speaker argues: 'Our company should adopt this policy because it worked at another company.' A critical thinker would most likely note that:",
+    options: {
+      A: "The argument is structurally valid",
+      B: "The argument violates consistency",
+      C: "The argument uses the Rebuttal Principle",
+      D: "The analogy may lack relevant similarities"
+    },
+    answer: "D",
+    explanation: "The argument relies on an analogy. For the analogy to support the conclusion, the two companies must be relevantly similar — otherwise the premise is insufficient."
+  },
+  {
+    id: 11,
+    question: "A news article presents only evidence supporting one side and omits contradictory studies. This primarily violates:",
+    options: {
+      A: "The Precision standard",
+      B: "The Completeness standard",
+      C: "The Clarity standard",
+      D: "The Consistency standard"
+    },
+    answer: "B",
+    explanation: "Completeness requires addressing all important aspects of an issue. Omitting contradictory evidence makes the treatment one-sided and incomplete."
+  },
+  {
+    id: 12,
+    question: "A critical thinker finds that evidence on both sides of a claim is genuinely insufficient. According to the Suspension of Judgment Principle, she should:",
+    options: {
+      A: "Accept the more popular position",
+      B: "Reject both sides permanently",
+      C: "Choose the easiest view to defend",
+      D: "Withhold judgment for now"
+    },
+    answer: "D",
+    explanation: "The Suspension of Judgment Principle recommends withholding a decision when there is insufficient evidence to justify either alternative, while remaining open to future evidence."
+  },
+  {
+    id: 13,
+    question: "A student argues: 'Since every student in this class passed, every student in the university must have passed.' Which barrier to critical thinking is most clearly shown?",
+    options: {
+      A: "Slippery slope prediction",
+      B: "False cause reasoning",
+      C: "Weak analogy comparison",
+      D: "Hasty generalization from a small sample"
+    },
+    answer: "D",
+    explanation: "The student generalizes from one class to the whole university. The sample is too small and unrepresentative — a hasty generalization that distorts judgment."
+  },
+  {
+    id: 14,
+    question: "A debater says: 'Either we adopt this economic policy, or unemployment will rise to 50%.' A critical thinker would identify the primary structural flaw as:",
+    options: {
+      A: "The premises contradict the conclusion",
+      B: "It presents a false dilemma that excludes alternatives",
+      C: "The argument assumes the conclusion it defends",
+      D: "It relies on an unqualified authority"
+    },
+    answer: "B",
+    explanation: "The argument presents only two options when other reasonable alternatives exist. This false dilemma violates the Structural Principle because it forces a conclusion from an artificially restricted set of premises."
+  },
+  {
+    id: 15,
+    question: "A person says: 'I used to believe the earth is round, but then I moved to a flat area and now I believe it is flat.' Which analysis best captures the flaw?",
+    options: {
+      A: "The person revised judgment based on new evidence",
+      B: "The person confuses local observation with global fact",
+      C: "The person commits the fallacy of composition",
+      D: "The person appeals to ignorance"
+    },
+    answer: "B",
+    explanation: "Local experience in a flat area does not establish the shape of the earth. The person treats a limited observation as evidence for a global claim, violating accuracy and logical correctness."
+  },
+  {
+    id: 16,
+    question: "Two witnesses give contradictory testimony about a traffic light. A critical thinker would conclude that:",
+    options: {
+      A: "At least one claim must be false",
+      B: "Both witnesses must be lying",
+      C: "The contradiction proves both unreliable",
+      D: "The testimony should be ignored entirely"
+    },
+    answer: "A",
+    explanation: "Logical inconsistency means at least one belief must be false. But the Fallibility Principle reminds us that both witnesses may sincerely believe what they report — fallibility does not equal dishonesty."
+  },
+  {
+    id: 17,
+    question: "A politician argues: 'We must ban this book because it contains ideas that could upset young readers.' A critical thinker would most likely respond that:",
+    options: {
+      A: "The argument is valid because protection is important",
+      B: "The argument commits the fallacy of division",
+      C: "The argument assumes that upsetting ideas are harmful",
+      D: "The argument is irrelevant to the topic"
+    },
+    answer: "C",
+    explanation: "The argument relies on an unwarranted assumption that upsetting ideas are harmful and should be banned. The premise is acceptable only if that assumption is defended — it fails the Acceptability Principle."
+  },
+  {
+    id: 18,
+    question: "A student argues: 'We should not study philosophy because philosophers never agree.' A critical thinker would note that this argument:",
+    options: {
+      A: "Commits a false dilemma and overlooks the value of disagreement",
+      B: "Is structurally sound but fails the Rebuttal Principle",
+      C: "Violates the Accuracy standard because philosophers agree",
+      D: "Is irrelevant to the discussion"
+    },
+    answer: "A",
+    explanation: "The argument treats disagreement as proof of worthlessness, ignoring that examining disagreements is part of critical inquiry. It also presents only two options: agreement or uselessness — a false dilemma."
+  },
+  {
+    id: 19,
+    question: "A team leader says: 'I am sure you will agree we should all work together to increase profit. Anyone not agreeing with this policy will be fired immediately.' Which barrier to critical thinking does this illustrate?",
+    options: {
+      A: "Against the person",
+      B: "Appeal to force",
+      C: "Appeal to people",
+      D: "Appeal to pity"
+    },
+    answer: "B",
+    explanation: "The leader threatens dissenters with firing to secure agreement. This is appeal to force — using a threat rather than reasons to secure acceptance of a conclusion, which undermines rational discussion."
+  },
+  {
+    id: 20,
+    question: "Lema thinks he is smarter than his classmates, but his exam scores are below average. He blames his teachers and never considers that he might be wrong. What most negatively affects his rational thinking?",
+    options: {
+      A: "Group bias",
+      B: "Relativism",
+      C: "Superiority bias",
+      D: "Stereotype"
+    },
+    answer: "C",
+    explanation: "Superiority bias is the tendency to see oneself as better than others, which distorts judgment. Lema's belief in his superior intelligence prevents him from considering evidence that he may be wrong."
+  },
+  {
+    id: 21,
+    question: "A person says: 'No brown bears are herbivores. Thus, all brown bears are non-herbivores.' A critical thinker would evaluate this argument as:",
+    options: {
+      A: "Illicit contraposition",
+      B: "Illicit obversion",
+      C: "Illicit conversion",
+      D: "No fallacy"
+    },
+    answer: "D",
+    explanation: "The inference from 'No S are P' to 'All S are non-P' is a valid immediate inference (obversion). The argument is logically correct — no fallacy is committed."
+  },
+  {
+    id: 22,
+    question: "A company spokesperson says: 'Our product is the best on the market because no other company has proven that it isn't.' Which barrier to critical thinking does this exemplify?",
+    options: {
+      A: "Hasty generalization",
+      B: "Appeal to ignorance",
+      C: "Appeal to unqualified authority",
+      D: "Weak analogy"
+    },
+    answer: "B",
+    explanation: "The argument concludes the product is best because its opposite has not been proven. This is appeal to ignorance — treating lack of proof against a claim as proof for it."
+  },
+  {
+    id: 23,
+    question: "A person says: 'My opponent claims I have been too aggressive in foreign policy. But she supported military intervention in three countries. Therefore, her criticism is invalid.' Which principle of critical thinking is most directly violated?",
+    options: {
+      A: "The Clarity Principle",
+      B: "The Sufficiency Principle",
+      C: "The Structural Principle",
+      D: "The Rebuttal Principle"
+    },
+    answer: "D",
+    explanation: "The Rebuttal Principle requires addressing the criticism itself. Dismissing it because of the critic's past inconsistency (tu quoque) fails to engage the argument and violates the obligation to respond honestly to opponents."
+  },
+  {
+    id: 24,
+    question: "A referee is told: 'Surely our team was not offside. We have already had ten penalties, we are trailing by three touchdowns, and parents traveled hundreds of kilometers to see the game.' This is best identified as:",
+    options: {
+      A: "Appeal to pity",
+      B: "Appeal to force",
+      C: "Ad hominem circumstantial",
+      D: "Ad hominem abusive"
+    },
+    answer: "A",
+    explanation: "The argument appeals to the referee's sympathy by citing hardship and inconvenience rather than evidence about the offside call. This is appeal to pity."
+  },
+  {
+    id: 25,
+    question: "A critical thinker encounters an argument that is clear, precise, accurate, and relevant. However, the arguer refuses to consider any counterarguments and dismisses critics as biased. Which principle is most clearly violated?",
+    options: {
+      A: "The Clarity Principle",
+      B: "The Precision Principle",
+      C: "The Rebuttal Principle",
+      D: "The Structural Principle"
+    },
+    answer: "C",
+    explanation: "The Rebuttal Principle requires anticipating and effectively addressing serious criticisms. Dismissing critics instead of their criticisms violates this obligation."
+  },
+  {
+    id: 26,
+    question: "A speaker argues: 'If we allow students to evaluate teachers, they will soon demand to hire and fire them, then take over administration, and the university will collapse.' This is best identified as:",
+    options: {
+      A: "Slippery slope",
+      B: "False cause",
+      C: "Hasty generalization",
+      D: "Equivocation"
+    },
+    answer: "A",
+    explanation: "The argument predicts an unlikely chain of consequences without justifying each link. This is the slippery slope fallacy — it assumes one step inevitably leads to extreme outcomes."
+  },
+  {
+    id: 27,
+    question: "A student argues: 'We should not allow calculators because students will become lazy.' Which principle of a good argument is most directly violated?",
+    options: {
+      A: "The Structural Principle",
+      B: "The Clarity Principle",
+      C: "The Rebuttal Principle",
+      D: "The Sufficiency Principle"
+    },
+    answer: "D",
+    explanation: "The argument relies on an unwarranted causal assumption. Even if relevant, the reason is too weak to justify the conclusion — the Sufficiency Principle requires adequate weight."
+  },
+  {
+    id: 28,
+    question: "A person argues: 'We should trust this medicine because it has been used for centuries.' A critical thinker would most likely note that:",
+    options: {
+      A: "The argument is valid because tradition is reliable",
+      B: "The argument violates the Consistency standard",
+      C: "The argument relies on an unwarranted assumption",
+      D: "The argument is irrelevant to the question"
+    },
+    answer: "C",
+    explanation: "Longevity of use does not guarantee safety or efficacy. The argument assumes without good reason that tradition is evidence — an unwarranted assumption."
+  },
+  {
+    id: 29,
+    question: "Mr. Alemu argues that the cost of living in Addis Ababa has risen alarmingly and proposes the government minimize living costs. He ignores that the city is becoming beautiful through corridor development. Which barrier to critical thinking is most clearly shown?",
+    options: {
+      A: "Appeal to ignorance",
+      B: "Red herring",
+      C: "Missing the point",
+      D: "Accident"
+    },
+    answer: "B",
+    explanation: "The corridor development is introduced to distract from the cost-of-living argument. It is a red herring — an irrelevant point raised to divert attention from the issue at hand."
+  },
+  {
+    id: 30,
+    question: "A person says: 'I don't trust experts because they are always changing their minds.' A critical thinker would recognize this as:",
+    options: {
+      A: "A valid application of fallibility",
+      B: "A violation of the Precision standard",
+      C: "An example of truth-seeking",
+      D: "A misunderstanding of fallibility"
+    },
+    answer: "D",
+    explanation: "Fallibility means views may be wrong and should be revised with new evidence. Changing one's mind in light of evidence is a strength, not a weakness. The person misunderstands fallibility."
+  }
+];
+const QUESTIONS = advancedQuestionsUnit4.map(x => {
+  const right = x.options[x.answer];
+  const options = Object.values(x.options);
+  for (let i = options.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return {
+    q: x.question,
+    options,
+    answer: options.indexOf(right),
+    why: x.explanation,
+    source: "Unit 4"
+  };
+});
+</script>
+<script src="../assets/exam.js"></script>
+</body>
+</html>

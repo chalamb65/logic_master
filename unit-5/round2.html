@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5 Round 2 | Logic Master</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/exam.css">
+</head>
+<body>
+<main class="wrap page" id="app"></main>
+<script>
+const UNIT = 5, ROUND = 2, MINUTES = 30;
+
+// Each row: question, CORRECT answer, three wrong answers, explanation.
+const rows = [
+["\"Doctor, why should I quit smoking when you smoke yourself?\"","Tu quoque","Ad hominem abusive","Ad hominem circumstantial","Red herring","It rejects advice by pointing to the adviser's hypocrisy."],
+["\"Don't heed the trader's case for lower taxes; he would profit from them.\"","Ad hominem circumstantial","Ad hominem abusive","Tu quoque","Appeal to unqualified authority","It discredits the argument by citing the arguer's circumstances."],
+["\"Free speech is a right, so his speech that started a riot cannot be punished.\"","Accident","Division","Straw man","Hasty generalization","A general rule is applied to a case it was not meant to cover."],
+["In a straw man argument, what does the arguer attack?","A distorted version of the opponent's view","The personal character of the opponent","A new topic unrelated to the opponent's view","The circumstances that shaped the opponent's view","The opponent's argument is distorted so it is easier to knock down."],
+["Premises support one conclusion, but the arguer draws a different, vaguely related one. This is:","Missing the point","Red herring","Suppressed evidence","Straw man","Missing the point draws the wrong conclusion from the original premises."],
+["What is the key move in a red herring?","Changing the subject","Distorting a claim","Misapplying a rule","Overgeneralizing a case","The listener is led off to a different, often subtly related, issue."],
+["Why are weak induction arguments fallacious?","Their premises give too little support","Their premises are wholly irrelevant","Their premises assume the conclusion","Their premises use a word in two senses","The link is too weak to meet the sufficiency principle."],
+["\"A famous singer says this pill cures malaria, so it does.\"","Unqualified authority","Ad hominem circumstantial","Appeal to the people","Appeal to ignorance","The singer has no expertise in medicine."],
+["\"No one has proved that ghosts do not exist, so they exist.\"","Appeal to ignorance","Begging the question","Suppressed evidence","False cause","A definite claim is drawn from a lack of proof."],
+["In which case is reasoning from a lack of proof NOT fallacious?","A court finds an unproven defendant not guilty","A crowd accepts a rumour nobody has disproved","A man believes in spirits no one has ruled out","A seller claims safety as no one has complained","Legally, not guilty means guilt has not been proved."],
+["\"Two students from that town were late, so everyone there is always late.\"","Hasty generalization","Composition","Accident","Oversimplified cause","The sample is too small to represent the whole town."],
+["\"I wore a red shirt and passed, so the shirt made me pass.\"","False cause","Weak analogy","Missing the point","Complex question","It assumes that what came first caused what followed."],
+["\"Allow phones once, and soon no one will study and the college will close.\"","Slippery slope","False dichotomy","Hasty generalization","Appeal to force","A chain of events is assumed without enough evidence."],
+["\"Cars and people both have bodies. Cars need petrol, so people do too.\"","Weak analogy","Composition","Equivocation","Division","The shared feature has no link to the need for petrol."],
+["What do fallacies of presumption have in common?","Premises presume what they claim to prove","Premises appeal to emotion instead of reason","Words shift in meaning between statements","Traits pass wrongly between parts and wholes","They rest on an unjustified presumption."],
+["\"Lying is wrong because it is never right to tell lies.\"","Begging the question","Equivocation","Complex question","Hasty generalization","The conclusion only restates the premise."],
+["\"Have you stopped copying your friend's homework?\"","Complex question","Begging the question","Suppressed evidence","Straw man","Two questions are hidden in one and a fact is presumed."],
+["\"Either you study all night or you will surely fail.\"","False dichotomy","Slippery slope","Appeal to force","Amphiboly","It presents two options as if there were no others."],
+["\"The house is cheap and roomy, so buy it,\" while ignoring that it floods every year.","Suppressed evidence","Missing the point","Hasty generalization","Red herring","A fact that would change the conclusion is left out."],
+["\"The sign says 'fine for parking here', so it is fine to park here.\"","Equivocation","Accident","Complex question","Division","The word \"fine\" shifts from a penalty to acceptable."],
+["What causes the ambiguity in amphiboly?","Faulty sentence structure","A word with two meanings","A sample that is too small","A trait moved to a whole","Amphiboly is syntactical: grammar or punctuation allows two readings."],
+["\"Abel told Sami he had failed. So Abel admits his own failure.\"","Amphiboly","Equivocation","Composition","Hasty generalization","The pronoun \"he\" could refer to either person."],
+["\"Every brick in this wall is light, so the wall is light.\"","Composition","Division","Hasty generalization","Weak analogy","A trait of the parts is wrongly moved to the whole."],
+["\"The university is excellent, so every lecturer in it is excellent.\"","Division","Composition","Accident","Appeal to snobbery","A trait of the whole is wrongly moved to its members."],
+["Which argument commits NO fallacy?","The chalk has mass, so its atoms have mass","Salt is safe to eat, so chlorine is safe to eat","Each atom is invisible, so the chalk is invisible","The club is old, so each of its members is old","Mass legitimately transfers from a whole to its parts."],
+["How does a red herring differ from a straw man?","It drops the topic instead of distorting it","It attacks the person instead of the claim","It reuses the premises instead of adding new ones","It needs two arguers instead of only one","A straw man distorts an argument; a red herring changes the subject."],
+["How does missing the point differ from a red herring?","It draws from the original premises","It brings in a fresh set of premises","It first distorts an opponent's claim","It always involves a threat or insult","Missing the point adds no new premises."],
+["\"After this, therefore because of this\" describes which error?","Post hoc false cause","Oversimplified cause","Slippery slope chain","Circular reasoning","Post hoc treats earlier events as causes."],
+["Grades fell, and the arguer blames social media alone despite many factors. This is:","Oversimplified cause","Hasty generalization","Suppressed premise","Post hoc only","One of several causes is presented as the only cause."],
+["Which pair belongs to the fallacies of ambiguity?","Equivocation and amphiboly","Composition and division","Accident and straw man","Weak analogy and false cause","Composition and division are fallacies of grammatical analogy."]
+];
+
+const QUESTIONS = rows.map(([q, right, a, b, c, why]) => {
+  const options = [right, a, b, c];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q, options, answer: options.indexOf(right), why, source: "Chapter 5" };
+});
+</script>
+<script src="../assets/exam.js"></script>
+</body>
+</html>

@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 4 | Logic Master</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/exam.css">
+</head>
+<body>
+<main class="wrap page" id="app"></main>
+<script>
+const UNIT = 4, ROUND = 1, MINUTES = 30;
+
+// Add your questions here. answer: 0 = A, 1 = B, 2 = C, 3 = D
+const round1Questions = [
+  {
+    id: 1,
+    question: "According to John Dewey, which three elements are central to critical thinking?",
+    options: {
+      A: "Knowledge, intelligence, and experience",
+      B: "Active, persistent, and careful consideration",
+      C: "Observation, memorization, and interpretation",
+      D: "Creativity, imagination, and decision-making"
+    },
+    answer: "B",
+    explanation: "Dewey defines critical thinking as the active, persistent, and careful consideration of a belief or supposed knowledge in light of its supporting grounds and further conclusions."
+  },
+  {
+    id: 2,
+    question: "Which philosopher defined critical thinking as reasonable, reflective thinking focused on deciding what to believe or do?",
+    options: {
+      A: "John Dewey",
+      B: "Edward Glaser",
+      C: "Robert Ennis",
+      D: "Richard Paul"
+    },
+    answer: "C",
+    explanation: "Robert Ennis emphasizes reasonable and reflective thinking directed toward decisions about what to believe or do."
+  },
+  {
+    id: 3,
+    question: "In Edward Glaser's definition, which of the following is an essential component of critical thinking?",
+    options: {
+      A: "Knowledge of logical inquiry and reasoning methods",
+      B: "Memorization of established philosophical theories",
+      C: "Acceptance of commonly held social beliefs",
+      D: "Avoidance of controversial subjects"
+    },
+    answer: "A",
+    explanation: "Glaser identifies an attitude of thoughtful consideration, knowledge of logical inquiry and reasoning methods, and skill in applying those methods."
+  },
+  {
+    id: 4,
+    question: "What does Richard Paul particularly associate with the development of critical thinking?",
+    options: {
+      A: "Following the opinions of experienced thinkers",
+      B: "Acquiring information through observation alone",
+      C: "Accepting established standards without examination",
+      D: "Taking charge of and improving one's own thinking"
+    },
+    answer: "D",
+    explanation: "Paul emphasizes improving the quality of thinking by taking charge of its structures and applying intellectual standards. Reflecting on one's own thinking is called metacognition."
+  },
+  {
+    id: 5,
+    question: "Which intellectual standard serves as a gateway for evaluating other standards of critical thinking?",
+    options: {
+      A: "Completeness",
+      B: "Clarity",
+      C: "Fairness",
+      D: "Consistency"
+    },
+    answer: "B",
+    explanation: "Clarity is a gateway standard because an unclear statement cannot be properly evaluated for accuracy, relevance, or other qualities."
+  },
+  {
+    id: 6,
+    question: "Which standard of critical thinking requires information to be correct and free from factual errors?",
+    options: {
+      A: "Precision",
+      B: "Relevance",
+      C: "Accuracy",
+      D: "Completeness"
+    },
+    answer: "C",
+    explanation: "Accuracy concerns the correctness and truthfulness of information used in reasoning and decision-making."
+  },
+  {
+    id: 7,
+    question: "A thinker provides an exact and detailed description instead of a vague general statement. Which standard is demonstrated?",
+    options: {
+      A: "Precision",
+      B: "Fairness",
+      C: "Consistency",
+      D: "Logical correctness"
+    },
+    answer: "A",
+    explanation: "Precision means being exact, accurate, and careful by paying close attention to relevant details."
+  },
+  {
+    id: 8,
+    question: "Which intellectual standard requires that information directly contribute to the issue under consideration?",
+    options: {
+      A: "Accuracy",
+      B: "Clarity",
+      C: "Fairness",
+      D: "Relevance"
+    },
+    answer: "D",
+    explanation: "Relevance requires information and reasons to have a meaningful connection to the question, problem, or conclusion being considered."
+  },
+  {
+    id: 9,
+    question: "Which standard requires that different parts of one's reasoning do not conflict with one another?",
+    options: {
+      A: "Completeness",
+      B: "Consistency",
+      C: "Precision",
+      D: "Fairness"
+    },
+    answer: "B",
+    explanation: "Consistency requires avoiding contradictions within one's thinking, statements, and conclusions."
+  },
+  {
+    id: 10,
+    question: "What does the standard of completeness primarily require?",
+    options: {
+      A: "Using the shortest possible explanation",
+      B: "Considering only the supporting information",
+      C: "Addressing all important aspects of an issue",
+      D: "Avoiding alternative viewpoints"
+    },
+    answer: "C",
+    explanation: "Completeness requires sufficiently examining the different important aspects of an issue rather than considering only selected information."
+  },
+  {
+    id: 11,
+    question: "Which principle of a good argument requires an argument to meet the fundamental structural requirements of sound reasoning?",
+    options: {
+      A: "The Structural Principle",
+      B: "The Relevance Principle",
+      C: "The Sufficiency Principle",
+      D: "The Acceptability Principle"
+    },
+    answer: "A",
+    explanation: "The Structural Principle requires an argument to be properly formed, without contradictory premises or invalid deductive inferences."
+  },
+  {
+    id: 12,
+    question: "According to the Relevance Principle, what must the premises of a good argument do?",
+    options: {
+      A: "Be accepted by every person without question",
+      B: "Provide sufficient evidence independently",
+      C: "Address every possible objection",
+      D: "Provide some support for the conclusion"
+    },
+    answer: "D",
+    explanation: "The Relevance Principle requires premises whose truth provides some evidence for the truth or merit of the conclusion."
+  },
+  {
+    id: 13,
+    question: "Which principle requires reasons to be acceptable to a mature and rational person?",
+    options: {
+      A: "The Structural Principle",
+      B: "The Acceptability Principle",
+      C: "The Rebuttal Principle",
+      D: "The Resolution Principle"
+    },
+    answer: "B",
+    explanation: "The Acceptability Principle requires reasons that a mature, rational person would accept in light of the available relevant evidence."
+  },
+  {
+    id: 14,
+    question: "What is the central requirement of the Sufficiency Principle?",
+    options: {
+      A: "Every premise must express a personal belief",
+      B: "Arguments must avoid discussing opposing views",
+      C: "Supporting reasons must be adequate in number and weight",
+      D: "Conclusions must be accepted before discussion begins"
+    },
+    answer: "C",
+    explanation: "The Sufficiency Principle requires relevant and acceptable reasons that together provide enough support to justify accepting a conclusion."
+  },
+  {
+    id: 15,
+    question: "Which principle requires an arguer to respond effectively to serious criticisms and counterarguments?",
+    options: {
+      A: "The Rebuttal Principle",
+      B: "The Structural Principle",
+      C: "The Clarity Principle",
+      D: "The Fallibility Principle"
+    },
+    answer: "A",
+    explanation: "The Rebuttal Principle requires an argument to anticipate and effectively address serious criticisms against its position."
+  },
+  {
+    id: 16,
+    question: "What does the Fallibility Principle require participants in a discussion to acknowledge?",
+    options: {
+      A: "Every disagreement has no rational solution",
+      B: "Only experts can determine the truth",
+      C: "Their present opinions are always reliable",
+      D: "Their current positions may be mistaken"
+    },
+    answer: "D",
+    explanation: "The Fallibility Principle requires participants to recognize that their existing views may be wrong or less defensible than alternative positions."
+  },
+  {
+    id: 17,
+    question: "Which principle emphasizes the commitment to earnestly search for truth rather than simply defend existing opinions?",
+    options: {
+      A: "The Resolution Principle",
+      B: "The Truth-Seeking Principle",
+      C: "The Burden of Proof Principle",
+      D: "The Clarity Principle"
+    },
+    answer: "B",
+    explanation: "The Truth-Seeking Principle requires participants to genuinely seek truth and consider alternative positions and criticisms."
+  },
+  {
+    id: 18,
+    question: "What is the primary concern of the Clarity Principle in critical thinking?",
+    options: {
+      A: "Providing the largest possible amount of evidence",
+      B: "Accepting conclusions supported by popular opinion",
+      C: "Expressing positions without linguistic confusion",
+      D: "Avoiding criticism of opposing arguments"
+    },
+    answer: "C",
+    explanation: "The Clarity Principle requires positions, arguments, and criticisms to be expressed in understandable language without confusion or ambiguity."
+  },
+  {
+    id: 19,
+    question: "According to the Burden of Proof Principle, who generally has the responsibility to provide evidence for a questionable claim?",
+    options: {
+      A: "The person who makes the claim",
+      B: "The person who first hears the claim",
+      C: "The person who disagrees with everyone",
+      D: "The person who remains undecided"
+    },
+    answer: "A",
+    explanation: "The person making a questionable claim is generally responsible for providing supporting reasons and evidence when required."
+  },
+  {
+    id: 20,
+    question: "What does the Principle of Charity require when reconstructing another person's argument?",
+    options: {
+      A: "Rejecting the argument before evaluating it",
+      B: "Removing every controversial statement",
+      C: "Replacing the argument with one's own opinion",
+      D: "Presenting its strongest reasonable interpretation"
+    },
+    answer: "D",
+    explanation: "The Principle of Charity requires interpreting another person's argument in its strongest possible version consistent with the arguer's original intention."
+  },
+  {
+    id: 21,
+    question: "What should a critical thinker generally do when the available evidence is insufficient to justify either side of an issue?",
+    options: {
+      A: "Accept the more popular position",
+      B: "Suspend judgment until sufficient evidence is available",
+      C: "Choose the position that is easiest to defend",
+      D: "Reject both positions permanently"
+    },
+    answer: "B",
+    explanation: "The Suspension of Judgment Principle recommends withholding a decision when there is insufficient evidence to justify either alternative."
+  },
+  {
+    id: 22,
+    question: "According to the Resolution Principle, when should an issue be considered settled?",
+    options: {
+      A: "When most participants agree with one another",
+      B: "When the discussion has continued for a long time",
+      C: "When one position is supported by a sufficiently strong argument",
+      D: "When no participant wants to continue discussing it"
+    },
+    answer: "C",
+    explanation: "An issue is resolved when one position is supported by a structurally sound argument with relevant, acceptable, and sufficient reasons and effective rebuttals."
+  },
+  {
+    id: 23,
+    question: "Which of the following best describes a critical thinker?",
+    options: {
+      A: "A person who recognizes personal limitations and possible errors",
+      B: "A person who considers personal opinions completely reliable",
+      C: "A person who avoids difficult and controversial questions",
+      D: "A person who accepts information without examination"
+    },
+    answer: "A",
+    explanation: "Critical thinkers are intellectually honest, acknowledge what they do not know, and remain aware of their limitations and possible errors."
+  },
+  {
+    id: 24,
+    question: "Which characteristic is most associated with an uncritical thinker?",
+    options: {
+      A: "Willingness to revise judgments",
+      B: "Interest in opposing viewpoints",
+      C: "Patience with complex issues",
+      D: "Reliance on first impressions and gut reactions"
+    },
+    answer: "D",
+    explanation: "Uncritical thinkers commonly base judgments on initial impressions and feelings rather than carefully examining the amount and quality of evidence."
+  },
+  {
+    id: 25,
+    question: "What is egocentrism in the context of barriers to critical thinking?",
+    options: {
+      A: "The tendency to follow the beliefs of a social group",
+      B: "The tendency to view reality as centered on oneself",
+      C: "The tendency to accept every unfamiliar opinion",
+      D: "The tendency to avoid personal decision-making"
+    },
+    answer: "B",
+    explanation: "Egocentrism is self-centered thinking in which individuals regard their own interests, ideas, and values as superior to those of others."
+  },
+  {
+    id: 26,
+    question: "Which concept refers to the tendency to accept and defend beliefs that support one's personal interests?",
+    options: {
+      A: "Group bias",
+      B: "Conformism",
+      C: "Self-interested thinking",
+      D: "Cultural relativism"
+    },
+    answer: "C",
+    explanation: "Self-interested thinking occurs when individuals accept or defend beliefs because those beliefs harmonize with their personal interests."
+  },
+  {
+    id: 27,
+    question: "What is sociocentrism?",
+    options: {
+      A: "Group-centered thinking that gives excessive importance to one's group",
+      B: "Individual thinking that ignores personal interests",
+      C: "Independent thinking that challenges popular beliefs",
+      D: "Objective thinking that considers different perspectives"
+    },
+    answer: "A",
+    explanation: "Sociocentrism is group-centered thinking that can distort judgment by focusing excessively on one's own group."
+  },
+  {
+    id: 28,
+    question: "Which term describes the tendency to follow group standards and opinions, often without thinking independently?",
+    options: {
+      A: "Superiority bias",
+      B: "Self-interested thinking",
+      C: "Intellectual humility",
+      D: "Conformism"
+    },
+    answer: "D",
+    explanation: "Conformism is the tendency to follow the crowd or conform to authority and group standards of conduct and belief."
+  },
+  {
+    id: 29,
+    question: "What is the meaning of an unwarranted assumption?",
+    options: {
+      A: "A conclusion established through sufficient evidence",
+      B: "Something accepted without adequate justification",
+      C: "A belief supported by relevant information",
+      D: "A judgment reached after careful examination"
+    },
+    answer: "B",
+    explanation: "An unwarranted assumption is something taken for granted without good reason or sufficient justification."
+  },
+  {
+    id: 30,
+    question: "Which barrier to critical thinking involves believing something simply because one wishes it were true?",
+    options: {
+      A: "Relativistic thinking",
+      B: "Sociocentrism",
+      C: "Wishful thinking",
+      D: "Egocentrism"
+    },
+    answer: "C",
+    explanation: "Wishful thinking is believing something not because of good supporting evidence, but simply because one desires it to be true."
+  }
+];
+function randomizeAnswerPositions(questions) {
+  const keys = ["A", "B", "C", "D"];
+  let previousAnswer = null;
+
+  return questions.map((question) => {
+    const correctAnswer = question.options[question.answer];
+
+    // Prevent two consecutive questions having the same correct position
+    const availableKeys = keys.filter(key => key !== previousAnswer);
+
+    const newAnswer =
+      availableKeys[Math.floor(Math.random() * availableKeys.length)];
+
+    // Shuffle the three incorrect answers
+    const wrongAnswers = keys
+      .filter(key => key !== question.answer)
+      .map(key => question.options[key]);
+
+    for (let i = wrongAnswers.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [wrongAnswers[i], wrongAnswers[j]] =
+        [wrongAnswers[j], wrongAnswers[i]];
+    }
+
+    // Create new options
+    const newOptions = {};
+    let index = 0;
+
+    keys.forEach(key => {
+      newOptions[key] =
+        key === newAnswer ? correctAnswer : wrongAnswers[index++];
+    });
+
+    previousAnswer = newAnswer;
+
+    return {
+      ...question,
+      options: newOptions,
+      answer: newAnswer
+    };
+  });
+}
+
+// Randomize the questions
+const randomizedRound1 = randomizeAnswerPositions(round1Questions);
+// Convert to the format exam.js reads
+const QUESTIONS = randomizedRound1.map(x => ({
+  q: x.question,
+  options: ["A", "B", "C", "D"].map(key => x.options[key]),
+  answer: "ABCD".indexOf(x.answer),
+  why: x.explanation,
+  level: "Basic",
+  source: "Unit 4"
+}));
+</script>
+<script src="../assets/exam.js"></script>
+</body>
+</html>

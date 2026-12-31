@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5 Round 1 | Logic Master</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/exam.css">
+</head>
+<body>
+<main class="wrap page" id="app"></main>
+<script>
+const UNIT = 5, ROUND = 1, MINUTES = 30;
+
+// Each row: question, CORRECT answer, three wrong answers, explanation.
+const rows = [
+["A fallacy is a defect in an argument that consists in:", "Something other than merely false premises", "Nothing more than one or more false premises", "A conclusion that most listeners would reject", "A premise that has not yet been proved true", "It involves faulty reasoning or an illusion, not just false premises."],
+["What usually makes a fallacious argument persuasive?", "An illusion that bad reasoning is good", "A large number of accurate statistics", "A conclusion that is obviously false", "A valid form with well-proven premises", "A fallacy often makes a bad argument appear good."],
+["How can a formal fallacy be detected?", "By inspecting the form of the argument", "By checking what each key word means", "By judging the motives of the arguer", "By testing whether each premise is true", "Its defect is structural."],
+["How must an informal fallacy be detected?", "By analyzing the argument's content", "By counting the argument's premises", "By writing only its symbolic form", "By checking if it is deductive", "The defect lies in the content, not the structure."],
+["Where are formal fallacies found?", "Only in deductive arguments", "Only in inductive arguments", "In both kinds of argument", "Only in causal arguments", "They occur in deductive arguments with identifiable forms."],
+["\"All tigers are animals. All mammals are animals. So all tigers are mammals.\" This commits:", "A formal fallacy", "An informal fallacy of relevance", "A fallacy of ambiguity", "No fallacy at all", "The structure itself is invalid."],
+["\"If apes are intelligent, they can solve puzzles. They can, so they are intelligent.\" This is:", "Affirming the consequent", "Equivocation", "Begging the question", "Denying the antecedent of it", "The form \"If A then B; B; so A\" is invalid."],
+["Which is NOT one of the four criteria of a good argument?", "Popularity", "Relevance", "Sufficiency", "Acceptability", "The criteria are relevance, acceptability, sufficiency and rebuttal."],
+["What makes a premise relevant?", "It bears on the truth of the conclusion", "It is already believed by nearly all people", "It is stated in clear and simple words", "It repeats the conclusion in new words", "A relevant premise counts for or against the conclusion."],
+["In most fallacies of relevance, premises and conclusion are connected:", "Emotionally rather than logically", "Structurally rather than verbally", "Causally but only very weakly", "By a shift in a word's meaning", "The premises are psychologically, not logically, relevant."],
+["What does \"non sequitur\" mean for an argument?", "The conclusion does not follow", "The premises are all false", "The conclusion repeats a premise", "The argument has no conclusion", "No logical link joins premises and conclusion."],
+["\"Accept our new rule, or you will lose your job.\" Which fallacy is this?", "Appeal to force", "Appeal to pity", "Slippery slope", "False dichotomy", "A threat replaces evidence."],
+["Which statement about appeal to force is correct?", "The threat may be physical or psychological", "The threat must always involve physical harm", "Any mention of a danger makes it fallacious", "It works by stirring sympathy for the arguer", "Threats to well-being of either kind count."],
+["\"Pass me; my family will be heartbroken if I fail.\" This is:", "Appeal to pity", "Appeal to force", "Appeal to vanity", "Tu quoque", "Sympathy is offered instead of evidence about performance."],
+["When is an appeal to compassion legitimate?", "When the hardship bears on the conclusion", "Whenever the audience is deeply moved", "When the arguer alone is the one who suffers", "Never, since pity is always irrelevant", "Helping victims of events beyond their control is reasonable."],
+["Appeal to the people mainly exploits the wish to:", "Be accepted and valued by others", "Avoid being threatened or harmed", "Help those who are suffering", "Win an argument by insulting", "It targets the need for belonging and approval."],
+["A speaker stirs a large rally's excitement to win support. Which approach is this?", "Direct appeal to the people", "Indirect appeal to the people", "Appeal to snobbery", "Appeal to vanity", "The direct approach arouses a mob mentality."],
+["Which three are forms of the indirect appeal to the people?", "Bandwagon, vanity and snobbery", "Force, pity and bandwagon", "Abusive, circumstantial and tu quoque", "Vanity, accident and straw man", "These target individuals through their relation to the crowd."],
+["\"Most people in town use this bank, so you should too.\" This is:", "Bandwagon", "Snobbery", "Vanity", "Composition", "It relies on the wish to go with the majority."],
+["\"Drive the car that champion athletes drive, and be admired like them.\" This is:", "Appeal to vanity", "Appeal to snobbery", "Bandwagon", "Appeal to force", "It links the product to an admired person."],
+["\"This club is only for the refined few. You are not like the others.\" This is:", "Appeal to snobbery", "Appeal to vanity", "Appeal to the crowd", "Appeal to pity", "It appeals to the wish to be superior and different."],
+["How many arguers does an ad hominem involve?", "Two: one argues and one attacks", "One who attacks his own claim", "Three, including a neutral judge", "A whole crowd and one speaker", "The reply targets the person instead of the argument."],
+["\"Ignore her budget plan; she is a fool and a liar.\" This is:", "Ad hominem abusive", "Ad hominem circumstantial", "Tu quoque", "Straw man", "The arguer is verbally abused."],
+["Can an attack on a person's character ever be reasonable?", "Yes, as when testing a witness's honesty", "Yes, whenever the insult happens to be true", "No, it is fallacious in every setting", "No, unless the person agrees to it", "Credibility matters when an argument depends on honesty."],
+["\"All factories are plants; all plants have chlorophyll.\" Why does this argument fail?", "A word is used in two senses", "A sample is far too small", "A part's trait moves to a whole", "A premise repeats the conclusion", "\"Plants\" means factories and then living things."],
+["Which of these is a fallacy of relevance?", "Straw man", "False cause", "Amphiboly", "Composition", "Straw man is among the eight fallacies of relevance."],
+["Which of these is NOT a fallacy of relevance?", "Weak analogy", "Red herring", "Accident", "Missing the point", "Weak analogy is a fallacy of weak induction."],
+["The text divides informal fallacies into how many groups?", "Five", "Two", "Eight", "Thirteen", "Relevance, weak induction, presumption, ambiguity and grammatical analogy."],
+["How many informal fallacies does the chapter present?", "Twenty-two", "Thirteen", "Eighteen", "Twenty-four", "The chapter presents twenty-two."],
+["Which ancient logician first grouped thirteen informal fallacies?", "Aristotle", "Socrates", "Plato", "Pythagoras", "Aristotle identified thirteen in two groups."]
+];
+
+const QUESTIONS = rows.map(([q, right, a, b, c, why]) => {
+  const options = [right, a, b, c];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q, options, answer: options.indexOf(right), why, source: "Chapter 5" };
+});
+</script>
+<script src="../assets/exam.js"></script>
+</body>
+</html>

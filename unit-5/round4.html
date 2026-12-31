@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5 Round 4 | Logic Master</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/exam.css">
+<style>
+#q p[role=status]{white-space:pre-line;background:#2457ff14;border-left:5px solid var(--blue);border-radius:10px;padding:14px 16px;line-height:1.7}
+.review p{white-space:pre-line}
+</style>
+</head>
+<body>
+<main class="wrap page" id="app"></main>
+<script>
+const UNIT = 5, ROUND = 4, MINUTES = 30;
+
+// Each row: question, CORRECT answer, three wrong answers, explanation.
+const rows = [
+["\"Accept my proposal: I worked harder than everyone, and rejecting it would deeply upset me.\"", "Appeal to pity", "Appeal to force", "False cause", "Straw man", "Disappointment says nothing about whether the proposal is good.\n💡 Tip: Force would use a threat, not sympathy."],
+["A customer trusts a computer's security because a famous footballer recommends the brand.", "Unqualified authority", "Weak analogy", "Appeal to ignorance", "Ad hominem circumstantial", "Skill in football gives no expertise in computer security.\n💡 Tip: Vanity would promise that you will be admired too."],
+["\"Let staff choose their hours and soon no rule will be followed and the organization will collapse.\"", "Slippery slope", "False dichotomy", "Begging the question", "Division", "No evidence links each step of the chain.\n💡 Tip: A false dichotomy offers only two choices."],
+["\"Nobody can prove there is no life on other planets, so life certainly exists there.\"", "Appeal to ignorance", "False cause", "Accident", "Suppressed evidence", "Failure to disprove a claim does not prove it.\n💡 Tip: Nothing is hidden here, so it is not suppressed evidence."],
+["\"Every teacher here is excellent, so the school as a whole must be excellent.\"", "Composition", "Division", "Weak analogy", "Red herring", "Good parts do not guarantee a well-run whole.\n💡 Tip: Division runs the other way, from whole to parts."],
+["\"His library suggestion is worthless because he failed two courses.\"", "Ad hominem abusive", "Tu quoque", "Appeal to ignorance", "Missing the point", "The person is belittled and the suggestion is never examined.\n💡 Tip: Tu quoque would accuse him of doing what he criticizes."],
+["Users of a learning app score well, so a researcher says the app alone caused it.", "False cause", "Appeal to force", "Amphiboly", "False dichotomy", "Preparation, teaching and study time were ignored.\n💡 Tip: This is the oversimplified form: one cause picked from many."],
+["\"Either you agree with every decision of the administration or you oppose the school.\"", "False dichotomy", "Straw man", "Hasty generalization", "Equivocation", "You can support the school and still disagree with a decision.\n💡 Tip: No opponent's view is being distorted."],
+["\"Is the registration system failing? Well, our football team won its last match!\"", "Red herring", "Straw man", "Division", "Missing the point", "The subject changes from registration to football.\n💡 Tip: Missing the point would draw a conclusion from the same premises."],
+["\"This exam must be easy, because I am certain it is not difficult.\"", "Begging the question", "Weak analogy", "Complex question", "Hasty generalization", "\"Easy\" and \"not difficult\" say the same thing.\n💡 Tip: The conclusion is its own only support."],
+["\"This medicine cured one patient, so it will cure everyone with that illness.\"", "Hasty generalization", "Composition", "Complex question", "Begging the question", "One case is far too small a sample.\n💡 Tip: Composition moves a trait from parts to a whole, not from one case to all."],
+["\"Reject her economic plan; she is just a dull and arrogant woman.\"", "Ad hominem abusive", "Appeal to pity", "Appeal to ignorance", "False cause", "Insulting her says nothing about the plan.\n💡 Tip: Circumstantial would cite her situation or interests."],
+["\"Each researcher is intelligent, so the team's final report must be correct.\"", "Composition", "Division", "Amphiboly", "Appeal to force", "Individual ability is wrongly moved to the joint result.\n💡 Tip: Division would move from the team to a member."],
+["The notice said, \"Parents told the children that they may leave early.\" A reader decides the parents may leave.", "Amphiboly", "Equivocation", "Division", "Complex question", "\"They\" could mean the parents or the children.\n💡 Tip: Equivocation turns on one word's meaning; here grammar is the cause."],
+["\"Millions of people support this policy, so it is correct.\"", "Appeal to the people", "Appeal to force", "False cause", "Hasty generalization", "Popularity is not evidence of correctness.\n💡 Tip: The draw is belonging to the majority."],
+["\"Nobody may enter the lab without permission, so firefighters must wait outside during the fire.\"", "Accident", "Division", "Appeal to pity", "Equivocation", "A general rule is forced onto a case it was not meant for.\n💡 Tip: Accident starts from a rule; hasty generalization builds one."],
+["\"The library is poorly organized, so the university should replace all its lecturers.\"", "Missing the point", "Red herring", "Amphiboly", "Appeal to snobbery", "The premise supports reorganizing the library, not replacing lecturers.\n💡 Tip: The wrong conclusion comes from the original premise."],
+["\"It rained the last three times I wore my blue shirt, so the shirt causes rain.\"", "Post hoc false cause", "Oversimplified cause", "Weak analogy", "Appeal to ignorance", "Happening first, or together, does not make it the cause.\n💡 Tip: Oversimplified cause picks one of several real causes."],
+["\"You cannot criticize my late work; you submitted late last month.\"", "Tu quoque", "Straw man", "Red herring", "Division", "The critic's lateness does not excuse yours.\n💡 Tip: The attack is on the critic's hypocrisy."],
+["\"No customer has publicly reported harm, so our product is completely safe.\"", "Appeal to ignorance", "Appeal to the people", "Begging the question", "Composition", "Absence of reports is not proof of safety.\n💡 Tip: Harm may be unreported or untested."],
+["\"Don't investigate the organization's finances; it has helped many poor families.\"", "Red herring", "Amphiboly", "Weak analogy", "Division", "Charity work does not answer the financial question.\n💡 Tip: It may stir sympathy, but its main move is changing the subject."],
+["\"Our university is among the best, so every graduate is among the best.\"", "Division", "Composition", "Appeal to force", "Hasty generalization", "A trait of the whole is given to each member.\n💡 Tip: Hasty generalization would go from a few graduates to all."],
+["\"Allow phones for learning and students will end up unable to talk without technology.\"", "Slippery slope", "Appeal to pity", "Equivocation", "Begging the question", "The extreme result is predicted without support for the steps.\n💡 Tip: It is a chain reaction, not just one cause."],
+["\"This book is light. Light things are trivial. So this book is trivial.\"", "Equivocation", "Amphiboly", "Composition", "False dichotomy", "\"Light\" shifts from low weight to not serious.\n💡 Tip: One word changes meaning; sentence grammar is fine."],
+["\"My proposal is the best, since no classmate has shown that it is bad.\"", "Appeal to ignorance", "Appeal to pity", "Straw man", "Hasty generalization", "Not being disproved does not make it best.\n💡 Tip: The burden of proof is on the proposer."],
+["\"She wants fewer exams. So she wants students to get degrees without learning anything.\"", "Straw man", "Red herring", "Appeal to force", "False cause", "Her view is exaggerated, then made easy to reject.\n💡 Tip: A red herring would change the topic altogether."],
+["\"The firm has not explained its new machine, so it must use illegal technology.\"", "Appeal to ignorance", "Weak analogy", "Composition", "Appeal to the people", "A lack of information cannot establish guilt.\n💡 Tip: Silence is not evidence."],
+["\"Bicycles and motorcycles have two wheels. Bicycles suit children, so motorcycles do too.\"", "Weak analogy", "False cause", "Complex question", "Appeal to force", "Speed, power and safety differ greatly.\n💡 Tip: The shared wheels are irrelevant to safety."],
+["\"Support my proposal, or I will make sure you lose your position.\"", "Appeal to force", "Appeal to pity", "Bandwagon", "Missing the point", "A threat replaces reasons.\n💡 Tip: The harm is threatened by the arguer."],
+["\"Every page of this report is short, so the whole report is short.\"", "Composition", "Division", "False dichotomy", "Appeal to ignorance", "Many short pages can make a long report.\n💡 Tip: Not every part-to-whole transfer is wrong, but size does add up."],
+["A seller praises a house's size and price but leaves out that it floods every year.", "Suppressed evidence", "Red herring", "Weak analogy", "Hasty generalization", "A fact that would reverse the conclusion is omitted.\n💡 Tip: The topic never changes, so it is not a red herring."]
+];
+
+const QUESTIONS = rows.map(([q, right, a, b, c, why]) => {
+  const options = [right, a, b, c];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q, options, answer: options.indexOf(right), why, source: "Chapter 5" };
+});
+</script>
+<script src="../assets/exam.js"></script>
+</body>
+</html>

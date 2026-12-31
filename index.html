@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Digi-Bridge Logic Master | Scroll to Skill</title>
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#home"><img src="assets/logo.png" alt="" width="44" height="44" style="object-fit:contain"><span><b>Digi-Bridge</b><small>Logic Master</small></span></a>    <button id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
+    <nav id="menu">
+      <a href="#home">Home</a><a href="#about">About</a><a href="#progress">Progress</a>
+      <button id="themeBtn">Dark mode</button>
+    </nav>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="wrap two">
+      <div>
+        <h1>Master Logic and Critical Thinking. Think Beyond Limits.</h1>
+        <p>Challenge your thinking, strengthen your reasoning skills, and prepare confidently for your Logic final examination with 500+ carefully organized practice questions.</p>
+        <a class="btn" href="#units">Start practicing</a>
+        <a class="btn ghost" href="#units">Explore units</a>
+      </div>
+      <div class="proof">
+        <p><span>Premise 1</span>If I practice, then I improve.</p>
+        <p><span>Premise 2</span>I practice.</p>
+        <hr>
+        <p id="answer" aria-live="polite">What follows?</p>
+        <div><button data-ok="1">I improve</button><button data-ok="0">I do not improve</button></div>
+      </div>
+    </div>
+  </section>
+
+  <ul class="stats wrap">
+    <li><b>500+</b>practice questions</li><li><b>3</b>Logic units</li>
+    <li><b>3</b>difficulty levels</li><li><b>30</b>questions per round</li>
+  </ul>
+
+  <section class="wrap" id="units">
+    <h2>Choose a unit</h2>
+    <div class="grid" id="unitGrid"></div>
+  </section>
+
+  <section class="wrap" id="progress">
+    <h2>Your progress</h2>
+    <p id="progressText"></p>
+    <progress id="overall" max="100" value="0" aria-label="Overall progress"></progress>
+  </section>
+
+  <section class="wrap" id="about">
+    <h2>Three levels to master Logic</h2>
+    <p>Digi-Bridge Logic Master helps freshman students master Logic and target a score of 45+ on the final exam. Build your foundation with Basic rounds, sharpen your understanding with Medium rounds, and challenge your reasoning with Advanced rounds.</p>
+    <dl class="levels">
+      <div class="easy"><dt>Easy</dt><dd>Definitions, terminology, and fundamental concepts.</dd></div>
+      <div class="med"><dt>Medium</dt><dd>Conceptual understanding, comparisons, and application.</dd></div>
+      <div class="adv"><dt>Advanced</dt><dd>Complex reasoning, argument analysis, and critical thinking.</dd></div>
+    </dl>
+  </section>
+
+  <section class="quote">
+    <blockquote>Great thinkers are not born. They are developed through practice.</blockquote>
+    <p>Scroll to Skill.</p>
+  </section>
+</main>
+
+<footer>Digi-Bridge Logic Master. Practice. Think. Improve. Excel.</footer>
+
+<dialog id="dlg">
+  <h3 id="dlgTitle"></h3>
+  <p>Examination rounds for this unit are not added yet.</p>
+  <form method="dialog"><button class="btn">Close</button></form>
+</dialog>
+<script src="assets/app.js"></script>
+</body>
+</html>

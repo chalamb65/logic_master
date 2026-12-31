@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 5 Round 6 | Logic Master</title>
+<link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/exam.css">
+<style>
+#q p[role=status]{white-space:pre-line;background:#2457ff14;border-left:5px solid var(--blue);border-radius:10px;padding:14px 16px;line-height:1.7}
+.review p{white-space:pre-line}
+</style>
+<style>
+body{background:radial-gradient(circle at top,#7c4dff26,transparent 55%),var(--bg)}
+#app::before{content:"★ Advanced Challenge · Unit 5";display:block;text-align:center;color:#fff;font-weight:700;padding:14px;border-radius:12px;margin-bottom:18px;background:linear-gradient(120deg,#0b1f4d,#6d35d8)}
+#app .box{box-shadow:0 12px 30px #0b1f4d1f}
+#q h3{font-size:1.3rem;margin:8px 0 6px}
+#app .opt{border-radius:12px;transition:transform .15s}
+#app .opt:not(:disabled):hover{transform:translateX(5px);border-color:#7c4dff}
+#q p[role=status]{white-space:pre-line;border-left-color:#7c4dff;background:#7c4dff17}
+@media(prefers-reduced-motion:reduce){#app .opt{transition:none}}
+</style>
+</head>
+<body>
+<main class="wrap page" id="app"></main>
+<script>
+const UNIT = 5, ROUND = 6, MINUTES = 30;
+
+// Each row: question, CORRECT answer, three wrong answers, explanation.
+const rows = [
+["Each department of a university is excellently run, so a committee says the university, as one organization, must be excellently run.", "Composition", "Division", "Hasty generalization", "False cause", "💡 Good parts may still be badly coordinated."],
+["A researcher shows a policy failed. The minister replies, \"He was once dismissed from a government post.\"", "Ad hominem abusive", "Tu quoque", "Red herring", "Appeal to snobbery", "💡 His history is used to discredit him; the evidence is untouched."],
+["\"Either the lecturer accepts our grading system, or he does not care about our success.\"", "False dichotomy", "Straw man", "Slippery slope", "Begging the question", "💡 He may care and still disagree."],
+["\"The exam system is fair because it is a fair system, and the university would never introduce an unfair one.\"", "Begging the question", "Suppressed evidence", "Appeal to ignorance", "Hasty generalization", "💡 Fairness is assumed, never shown."],
+["Accidents fell after a new traffic rule. A councillor credits the rule without checking weather or traffic volume.", "Post hoc false cause", "Oversimplified cause", "Appeal to ignorance", "Hasty generalization", "💡 Sequence alone does not show causation."],
+["\"Have you finally stopped giving unfair marks?\" The teacher never admitted giving any.", "Complex question", "Begging the question", "Straw man", "False dichotomy", "💡 An unproven fact is hidden in the question."],
+["A footballer with no knowledge of education research endorses a learning app, so it is called effective.", "Unqualified authority", "Appeal to vanity", "Appeal to the people", "Ad hominem circumstantial", "💡 Fame is not expertise. Vanity would promise you admiration."],
+["\"Each component of this computer is cheap, so the computer is cheap.\" Which assumption causes the problem?", "What is true of each part is true of the whole", "What is true of the whole is true of each part", "Price is a reliable sign of a part's quality", "The lecturer is an authority on computer prices", "💡 Cheap parts can add up to a high total."],
+["\"My opponent wants to change the exam structure. So she plans to destroy public education.\"", "Straw man", "Red herring", "Slippery slope", "Appeal to force", "💡 Her proposal is distorted into an extreme one."],
+["Which of these arguments from lack of proof is the strongest?", "Qualified experts tested the system fully and found no flaw", "Nobody has ever bothered to look for a flaw in the system", "The owners say no one has shown them any flaw so far", "Most users have never personally noticed a flaw", "💡 A thorough search by experts is positive evidence."],
+["No one may enter after an exam starts. An invigilator bars a student delayed by an ambulance blocking the only road.", "Accident", "Division", "Missing the point", "Weak analogy", "💡 The rule is applied to an exceptional case."],
+["\"The national team wins many matches, so each of its players is better than every player on losing teams.\"", "Division", "Composition", "Hasty generalization", "Appeal to the people", "💡 The team's success is passed to each member."],
+["\"Let one employee work remotely and all will demand it; output will collapse and we will close.\"", "Slippery slope", "Oversimplified cause", "Hasty generalization", "Appeal to force", "💡 The chain has no supporting evidence."],
+["\"We must raise the education budget because better education needs it, and we know it is needed because the budget must rise.\"", "Begging the question", "False cause", "Equivocation", "Hasty generalization", "💡 The reasons support each other in a circle."],
+["\"The library is full of books by intelligent authors, so the library is intelligent.\"", "Composition", "Division", "Equivocation", "Weak analogy", "💡 A trait of authors is moved to the collection."],
+["Which argument commits NO fallacy?", "Every atom of this chalk has mass, so the chalk has mass", "Every atom of this chalk is invisible, so the chalk is too", "This chalk is visible, so each of its atoms is visible", "This box of chalk is heavy, so every stick in it is heavy", "💡 Mass legitimately transfers from parts to whole."],
+["Five students from one top department are sampled, and all students at the university are declared skilled researchers.", "Hasty generalization", "Composition", "Weak analogy", "Begging the question", "💡 The sample is small and unrepresentative."],
+["\"Why debate whether the policy is justified? We have talked so long that the audience is tired.\"", "Red herring", "Appeal to pity", "Straw man", "Missing the point", "💡 Tiredness replaces the question of merit."],
+["A curriculum worked in one well-funded private school, so it will work equally in crowded public schools.", "Weak analogy", "Appeal to ignorance", "Composition", "Begging the question", "💡 The schools differ in relevant ways."],
+["\"A good policy would be popular with students. They oppose this one, so it is harmful.\" What is the key problem?", "The first premise is a doubtful assumption left undefended", "The form is invalid because it affirms the consequent", "A trait of a whole group is passed to each member", "A key word shifts its meaning between the premises", "💡 Good policies can be unpopular."],
+["\"Our product is natural. What is natural is harmless. So it is harmless,\" shifting what \"natural\" means.", "Equivocation", "Amphiboly", "Composition", "Complex question", "💡 The word changes sense between premises."],
+["\"You say I should stop plagiarizing, but you copied your own essay last year, so you are wrong.\"", "Tu quoque", "Ad hominem circumstantial", "Straw man", "Appeal to pity", "💡 The adviser's hypocrisy does not refute the advice."],
+["\"This policy is excellent, because a policy of such outstanding quality could not be anything else.\"", "Begging the question", "Appeal to ignorance", "False cause", "Hasty generalization", "💡 The premise restates the conclusion."],
+["\"Every student is intelligent, so the class will write an intelligent paper with no planning at all.\"", "Composition", "Division", "Weak analogy", "Appeal to the people", "💡 Individual ability does not ensure group results."],
+["\"Think of the thousands of suffering families. Surely you are not so heartless as to reject my proposal.\"", "Appeal to pity", "Appeal to force", "Straw man", "Appeal to ignorance", "💡 Nothing shows the proposal would help them."],
+["A firm with no way to receive complaints says it has had none, so every customer is satisfied.", "Appeal to ignorance", "Hasty generalization", "Suppressed premise only", "Accident", "💡 Silence proves nothing when no one can complain."],
+["\"Dismiss the one who questioned me. Anyone else who challenges management will get the same.\"", "Appeal to force", "Appeal to the people", "Accident", "False dichotomy", "💡 Threats replace reasons."],
+["Tutorial attenders score higher, so a university says tutorials alone guarantee success. What is the best criticism?", "A contributing factor is treated as a sufficient cause", "A trait of the whole is passed down to each of its parts", "A popular belief is taken to be true without evidence", "A sentence with faulty grammar is read the wrong way", "💡 Other factors also matter."],
+["A report praises new buildings but omits that the project displaced many people and left buildings unused.", "Suppressed evidence", "Equivocation", "Red herring", "Hasty generalization", "💡 Vital contrary facts are left out."],
+["\"We need better internet for research. So we should replace all lecturers who avoid digital tools.\"", "Missing the point", "Red herring", "False cause", "Appeal to snobbery", "💡 The premises support better internet, not dismissals."]
+];
+
+const QUESTIONS = rows.map(([q, right, a, b, c, why]) => {
+  const options = [right, a, b, c];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q, options, answer: options.indexOf(right), why, source: "Chapter 5" };
+});
+</script>
+<script src="../assets/exam.js"></script>
+</body>
+</html>
