@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unit 6 | Logic Master</title>
+<title>Unit 6 Round 5 | Logic Master</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/exam.css">
 </head>
@@ -12,17 +13,77 @@
 <script>
 const UNIT = 6, ROUND = 5, MINUTES = 30;
 
-// Add your questions here. answer: 0 = A, 1 = B, 2 = C, 3 = D
-const QUESTIONS = [
-  {
-    q: "Sample question: replace this text",
-    options: ["Option A", "Option B", "Option C", "Option D"],
-    answer: 0,
-    level: "Easy",
-    why: "Explain why this answer is correct.",
-    source: ""
-  },
+// Each row: question, CORRECT answer, three wrong answers, explanation.
+const rows = [
+["The statement \"Only registered students may enter the examination hall\" is equivalent to which standard-form proposition?", "All people permitted to enter the examination hall are registered students.", "All registered students are permitted to enter the examination hall.", "Some registered students are not permitted to enter the examination hall.", "No people permitted to enter the examination hall are registered students.", "\"Only P are S\" means that membership in S requires membership in P. Here, anyone permitted to enter must be registered. Therefore, all permitted entrants are registered students."],
+
+["A proposition has the form \"Some S are not P.\" Which distribution pattern correctly applies?", "The subject is distributed, but the predicate is undistributed.", "Both subject and predicate are distributed.", "Neither subject nor predicate is distributed.", "The subject is undistributed, but the predicate is distributed.", "This is an O proposition. Its subject is undistributed because it refers only to some S. Its predicate is distributed because those S members are excluded from the entire P class."],
+
+["If \"All researchers are critical thinkers\" is false, what must be true?", "No researchers are critical thinkers.", "Some researchers are not critical thinkers.", "Some researchers are critical thinkers.", "All critical thinkers are researchers.", "An A proposition and its O contradictory always have opposite truth values. If A is false, O must be true: at least one researcher is not a critical thinker."],
+
+["If \"Some engineers are mathematicians\" is false, which proposition must be true?", "All engineers are mathematicians.", "Some engineers are not mathematicians.", "No engineers are mathematicians.", "All mathematicians are engineers.", "The I proposition is contradictory to the E proposition. Since \"Some engineers are mathematicians\" is false, its contradictory, \"No engineers are mathematicians,\" must be true."],
+
+["From the Boolean standpoint, \"All S are P\" is true. What can be concluded about E, I, and O?", "E false, I undetermined, O false", "E false, I true, O false", "E undetermined, I undetermined, O true", "E true, I false, O false", "A and E are contraries, so E is false. A and O are contradictories, so O is false. But A does not guarantee that S exists under the Boolean standpoint, so I remains undetermined."],
+
+["Under the traditional square, if \"No S are P\" is true, what are the values of A, I, and O?", "A true, I false, O false", "A false, I false, O true", "A undetermined, I false, O undetermined", "A false, I true, O true", "E true makes A false through the contrary relation and I false through contradiction. Traditional subalternation also makes O true because truth flows from E to O."],
+
+["From the Boolean standpoint, \"No S are P\" is true. Can we conclude that \"Some S are not P\" is true?", "Yes, because every universal negative proposition implies a particular negative proposition.", "Yes, because E and O are contradictories.", "No, because E and O are contraries.", "No, because the premise does not establish that any S exists.", "The proposed conclusion is an O proposition and asserts that at least one S exists. A universal E premise does not guarantee existence under the Boolean standpoint. Therefore, this is an existential fallacy."],
+
+["If \"All S are P\" is false, which conclusion is guaranteed under both the modern and traditional squares?", "No S are P.", "Some S are not P.", "Some S are P.", "All P are S.", "A and O are contradictories in both squares. Therefore, the falsity of A guarantees the truth of O. It does not establish that E is true."],
+
+["Which immediate inference is valid by simple conversion?", "All S are P; therefore, all P are S.", "Some S are not P; therefore, some P are not S.", "No S are P; therefore, no P are S.", "All S are P; therefore, no P are S.", "E propositions permit valid conversion. Exchanging the subject and predicate in \"No S are P\" gives \"No P are S.\" A and O propositions do not permit valid simple conversion."],
+
+["A student converts \"Some S are not P\" into \"Some P are not S.\" What is the exact error?", "Illicit contraposition.", "Existential fallacy.", "Illicit conversion.", "Illicit subalternation.", "The student exchanges the subject and predicate terms, which is conversion. However, O propositions cannot be validly converted. The inference therefore commits illicit conversion."],
+
+["What is the valid obverse of \"No historians are careless researchers\"?", "All historians are non-careless researchers.", "Some historians are non-careless researchers.", "No historians are non-careless researchers.", "All historians are careless researchers.", "Obversion changes the quality and complements the predicate. The E proposition becomes an A proposition: \"All historians are non-careless researchers.\" Obversion is valid for every standard-form categorical proposition."],
+
+["Which is the valid contrapositive of \"All medical students are university students\"?", "All university students are medical students.", "All non-university students are non-medical students.", "No non-university students are medical students.", "Some non-medical students are non-university students.", "Contraposition exchanges the terms and complements both. The A proposition therefore becomes \"All non-university students are non-medical students.\" A propositions permit valid contraposition."],
+
+["Which proposition is the valid contrapositive of \"Some citizens are not taxpayers\"?", "Some taxpayers are not citizens.", "Some non-taxpayers are not non-citizens.", "All non-taxpayers are non-citizens.", "No non-taxpayers are non-citizens.", "The original is an O proposition. Contraposition exchanges the terms and complements both, giving \"Some non-taxpayers are not non-citizens.\" O propositions permit valid contraposition."],
+
+["Evaluate: \"No architects are uneducated people; therefore, no non-uneducated people are non-architects.\"", "Valid by conversion.", "Valid by obversion.", "Invalid by illicit conversion.", "Invalid by illicit contraposition.", "The conclusion exchanges the terms and complements both. This is contraposition. However, E propositions do not permit valid contraposition, so the inference commits illicit contraposition."],
+
+["Evaluate: \"Some teachers are researchers; therefore, some non-researchers are non-teachers.\"", "Valid by conversion.", "Valid by obversion.", "Invalid by illicit contraposition.", "Invalid by illicit conversion.", "The conclusion is obtained by exchanging and complementing both terms, which is contraposition. But I propositions do not permit valid contraposition. Therefore, the inference is invalid."],
+
+["A Venn diagram contains an X in the part of S outside P. Which proposition does it represent?", "All S are P.", "No S are P.", "Some S are not P.", "Some P are S.", "An X indicates that at least one member exists in the region where it is placed. An X in the S-only region means that at least one S is outside P. This is an O proposition."],
+
+["A Venn diagram has the S-and-P overlap shaded and an X in the S-only region. Which pair of propositions is represented?", "A and I propositions.", "E and O propositions.", "A and O propositions.", "E and I propositions.", "Shading the overlap means that no S are P, which is an E proposition. The X in the S-only region means that some S are not P, which is an O proposition."],
+
+["Given \"All S are P\" and \"No P are R,\" which conclusion necessarily follows?", "Some S are not R.", "All R are S.", "No S are R.", "Some R are P.", "The first premise places every S inside P. The second excludes every P from R. Since every S belongs to P, no S can belong to R. Thus, the universal negative conclusion follows."],
+
+["If \"Some S are not P\" is true, which proposition must be false?", "No S are P.", "Some S are P.", "All S are P.", "All P are S.", "The given O proposition is contradictory to the A proposition \"All S are P.\" Contradictories always have opposite truth values. Therefore, if O is true, A must be false."],
+
+["If \"All S are P\" is false, what can be said about \"No S are P\"?", "It must be true.", "It must be false.", "It is undetermined.", "It is contradictory to the original statement.", "The falsity of A establishes the truth of its contradictory O. However, A and E are contraries, not contradictories. If A is false, E may be true or false, so its value is undetermined."],
+
+["In the traditional square, \"Some S are P\" is false. What follows about the other three propositions?", "A false, E true, O true.", "A true, E false, O false.", "A undetermined, E true, O true.", "A false, E undetermined, O undetermined.", "I and E are contradictories, so E is true. E and A are contraries, so A is false. Since E is true, traditional subalternation makes O true."],
+
+["In the traditional square, \"Some S are not P\" is false. What are the truth values of A, E, and I?", "A true, E false, I true.", "A false, E true, I false.", "A true, E undetermined, I undetermined.", "A undetermined, E false, I true.", "O and A are contradictories, so A must be true. A and E are contraries, making E false. Traditional subalternation from A also makes I true."],
+
+["From the Boolean standpoint, \"Some S are P\" is true. What is the truth value of \"Some S are not P\"?", "It must be true.", "It must be false.", "It is undetermined.", "It is contradictory to the given proposition.", "I and O are not contradictories in the modern Boolean square. Knowing that I is true does not determine whether O is true or false. The two particular propositions may both be true."],
+
+["From the Boolean standpoint, \"All S are P\" is true. Can we conclude that \"Some S are P\" is true?", "Yes, because A always implies I.", "No, because A and I are contradictories.", "Yes, because A and I are subcontraries.", "No, because the universal premise does not guarantee that S exists.", "A universal proposition does not carry existential import under the Boolean standpoint. Therefore, even if all S are P, the subject class might be empty. Inferring that some S exists commits the existential fallacy."],
+
+["Evaluate: \"All S are P; therefore, some S are P.\" From which standpoint is the inference valid?", "Valid under both Boolean and traditional standpoints.", "Valid only under the Boolean standpoint.", "Valid only under the traditional standpoint.", "Invalid under both standpoints.", "The inference moves from a universal A proposition to its particular I subaltern. Traditional logic accepts this because of existential import. Boolean logic does not, because the universal premise does not guarantee that any S exists."],
+
+["Why is the inference \"All S are P; therefore, some S are not P\" invalid?", "It commits illicit conversion.", "The conclusion contradicts the premise.", "It commits illicit contraposition.", "It is invalid only because the premise lacks existential import.", "The A proposition \"All S are P\" and the O proposition \"Some S are not P\" are contradictories. If A is true, O must be false. The problem is direct contradiction, not merely lack of existential import."],
+
+["Convert \"No S are non-P\" and then obvert the result. What is obtained?", "All non-P are non-S.", "All non-S are non-P.", "No non-P are non-S.", "Some non-P are S.", "Conversion first gives \"No non-P are S.\" Obversion then changes the quality and complements the predicate, producing \"All non-P are non-S.\" Both operations are valid in this sequence."],
+
+["Obvert \"Some S are not P,\" then convert the resulting proposition. Which statement is obtained?", "Some non-P are S.", "Some P are not S.", "Some non-P are not S.", "No non-P are S.", "Obversion changes the original O proposition into \"Some S are non-P,\" an I proposition. I propositions permit valid conversion, giving \"Some non-P are S.\""],
+
+["Given \"All worshipers are believers,\" which proposition is equivalent through valid contraposition?", "All non-believers are non-worshipers.", "All believers are worshipers.", "No non-believers are worshipers.", "Some worshipers are non-believers.", "The original is an A proposition. Its valid contrapositive is \"All non-believers are non-worshipers.\" The statement does not establish the reverse inclusion that all believers are worshipers."],
+
+["Evaluate: \"It is false that some S are not P; therefore, it is false that no S are P.\" What is the correct assessment?", "Valid because the two propositions are contradictories.", "Invalid because it commits illicit conversion.", "Invalid because it commits illicit contraposition.", "Invalid because it commits the existential fallacy.", "The premise says the O proposition is false. Its contradictory A proposition must therefore be true. But the conclusion says that E is false. A being true does make E false because A and E are contraries. Thus, the inference is valid; it uses contradiction followed by the contrary relationship."]
 ];
+
+const QUESTIONS = rows.map(([q, right, a, b, c, why]) => {
+  const options = [right, a, b, c];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q, options, answer: options.indexOf(right), why, source: "Chapter 6" };
+});
 </script>
 <script src="../assets/exam.js"></script>
 </body>

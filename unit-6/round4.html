@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unit 6 | Logic Master</title>
+<title>Unit 6 Round 4 | Logic Master</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/exam.css">
 </head>
@@ -12,17 +12,47 @@
 <script>
 const UNIT = 6, ROUND = 4, MINUTES = 30;
 
-// Add your questions here. answer: 0 = A, 1 = B, 2 = C, 3 = D
-const QUESTIONS = [
-  {
-    q: "Sample question: replace this text",
-    options: ["Option A", "Option B", "Option C", "Option D"],
-    answer: 0,
-    level: "Easy",
-    why: "Explain why this answer is correct.",
-    source: ""
-  },
+// Each row: question, CORRECT answer, three wrong answers, explanation.
+const rows = [
+["In the traditional square, \"A\" is true. What are the values of the other three (E, I, O)?", "E false, I true, O false", "E false, I undetermined, O false", "E true, I true, O false", "E false, I true, O undetermined", "E is contrary (false), I follows by subalternation, O is contradictory (false)."],
+["In the traditional square, \"E\" is true. What are the values of the other three (A, I, O)?", "A false, I false, O true", "A false, I undetermined, O true", "A false, I false, O undetermined", "A undetermined, I false, O true", "A is contrary (false), I is contradictory (false), O follows (true)."],
+["In the traditional square, \"I\" is false. What are the values of the other three (A, E, O)?", "A false, E true, O true", "A undetermined, E true, O undetermined", "A false, E true, O undetermined", "A true, E false, O true", "E is true, A is false by falsity flowing up, and O is true."],
+["In the traditional square, \"O\" is false. What are the values of the other three (A, E, I)?", "A true, E false, I true", "A true, E undetermined, I undetermined", "A true, E false, I undetermined", "A false, E true, I false", "A is true, so E is false and I is true."],
+["In the traditional square, \"A\" is false. What are the values of the other three (E, I, O)?", "E undetermined, I undetermined, O true", "E true, I undetermined, O true", "E undetermined, I false, O true", "E false, I true, O true", "Only the contradictory O is fixed."],
+["In the traditional square, \"E\" is false. What are the values of the other three (A, I, O)?", "A undetermined, I true, O undetermined", "A true, I true, O false", "A undetermined, I true, O false", "A false, I true, O undetermined", "Only the contradictory I is fixed."],
+["In the traditional square, \"I\" is true. What are the values of the other three (A, E, O)?", "A undetermined, E false, O undetermined", "A true, E false, O false", "A undetermined, E false, O true", "A false, E false, O true", "Only the contradictory E is fixed."],
+["In the traditional square, \"O\" is true. What are the values of the other three (A, E, I)?", "A false, E undetermined, I undetermined", "A false, E false, I true", "A false, E true, I false", "A undetermined, E undetermined, I undetermined", "Only the contradictory A is fixed."],
+["In the modern (Boolean) square, \"A\" is true. What are the values of the other three (E, I, O)?", "E undetermined, I undetermined, O false", "E false, I true, O false", "E false, I undetermined, O false", "E undetermined, I true, O false", "The modern square keeps only contradiction."],
+["In the modern (Boolean) square, \"I\" is false. What are the values of the other three (A, E, O)?", "A undetermined, E true, O undetermined", "A false, E true, O true", "A false, E true, O undetermined", "A undetermined, E true, O true", "Only E, the contradictory of I, is fixed."],
+["Traditional standpoint: \"All S are P\" is false. \"Some S are non-P\" is:", "True", "False", "Undetermined", "It changes from true to false", "O is true by contradiction; obvert O."],
+["Traditional standpoint: \"Some S are P\" is false. \"All S are non-P\" is:", "True", "False", "Undetermined", "It changes from true to false", "E is true by contradiction; obvert E."],
+["Traditional standpoint: \"All S are non-P\" is true. \"Some S are P\" is:", "False", "True", "Undetermined", "It changes from true to false", "Obvert to \"No S are P\", then use contradiction."],
+["Traditional standpoint: \"No S are non-P\" is true. \"Some P are S\" is:", "True", "False", "Undetermined", "It changes from true to false", "Obvert to A, take subalternation to I, then convert."],
+["Traditional standpoint: \"No P are S\" is true. \"All S are P\" is:", "False", "True", "Undetermined", "It changes from true to false", "Convert to \"No S are P\"; its contrary A is false."],
+["Traditional standpoint: \"Some non-P are not non-S\" is false. \"All non-P are non-S\" is:", "True", "False", "Undetermined", "It changes from true to false", "A and O with the same terms are contradictories."],
+["Traditional standpoint: \"All non-P are non-S\" is true. \"No S are P\" is:", "False", "True", "Undetermined", "It changes from true to false", "Contrapose to \"All S are P\"; its contrary E is false."],
+["Traditional standpoint: \"All S are P\" is true. \"All P are S\" is:", "Undetermined", "True", "False", "It changes from true to false", "A cannot be validly converted."],
+["Which argument is valid traditionally but NOT in the Boolean standpoint?", "All S are P; so some P are S.", "All S are P; so all P are S.", "Some S are not P; so some P are not S.", "Some S are P; so all S are P.", "Subalternation gives \"Some S are P\", which converts. Subalternation needs existential import."],
+["Which argument is valid in BOTH standpoints?", "It is false that some S are non-P; so all S are P.", "All S are P; so some S are P.", "No S are P; so some S are not P.", "It is false that all S are P; so no S are P.", "Contradiction gives \"No S are non-P\", which obverts to A."],
+["Evaluate: \"It is false that no S are P; so some P are S.\"", "Valid in both standpoints", "Valid only in the traditional standpoint", "Invalid: illicit conversion", "Invalid: illicit contraposition", "Contradiction gives \"Some S are P\", which converts."],
+["Evaluate: \"No S are P; so some P are not S.\"", "Valid only in the traditional standpoint", "Valid in both standpoints", "Invalid: illicit conversion", "Invalid: illicit contraposition", "Convert E, then use subalternation, which needs existing members."],
+["Evaluate: \"All S are non-P; so all P are non-S.\"", "Valid in both standpoints", "Valid only in the traditional standpoint", "Invalid: illicit conversion", "Invalid: illicit contraposition", "Obvert to E, convert, then obvert again."],
+["Evaluate: \"Some S are not P; so some non-P are S.\"", "Valid in both standpoints", "Valid only in the traditional standpoint", "Invalid: illicit conversion", "Invalid: illicit contraposition", "Obvert to \"Some S are non-P\", then convert."],
+["Why is \"All S are P; so some S are not P\" invalid?", "The conclusion contradicts the premise", "It is only an existential fallacy", "It is an illicit conversion", "It is an illicit contraposition", "A and O are contradictories, so this is not merely a lack of existential import."],
+["Convert \"No S are non-P\", then obvert the result. What do you get?", "All non-P are non-S", "All non-S are non-P", "No non-P are non-S", "All P are S", "Conversion gives \"No non-P are S\"; obversion gives \"All non-P are non-S\"."],
+["Obvert \"Some S are not P\", convert, then obvert again. What do you get?", "Some non-P are not non-S", "Some non-S are not non-P", "Some non-P are non-S", "Some P are not S", "Some S are non-P; some non-P are S; some non-P are not non-S."],
+["\"All worshipers are believers\" is true. Which statement must also be true?", "No non-believers are worshipers.", "All believers are worshipers.", "Some worshipers are non-believers.", "No believers are worshipers.", "Contrapose, then obvert and convert: no non-believers are worshipers."],
+["\"It is false that some A are not B; so it is false that no A are B.\" In the Boolean standpoint this commits:", "The existential fallacy", "Illicit conversion", "Illicit contraposition", "No fallacy at all", "The universal premise does not show that any A exists, but the conclusion says some A is B."]
 ];
+
+const QUESTIONS = rows.map(([q, right, a, b, c, why]) => {
+  const options = [right, a, b, c];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q, options, answer: options.indexOf(right), why, source: "Chapter 6" };
+});
 </script>
 <script src="../assets/exam.js"></script>
 </body>

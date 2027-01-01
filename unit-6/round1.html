@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unit 6 | Logic Master</title>
+<title>Unit 6 Round 1 | Logic Master</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/exam.css">
 </head>
@@ -12,17 +12,48 @@
 <script>
 const UNIT = 6, ROUND = 1, MINUTES = 30;
 
-// Add your questions here. answer: 0 = A, 1 = B, 2 = C, 3 = D
-const QUESTIONS = [
-  {
-    q: "Sample question: replace this text",
-    options: ["Option A", "Option B", "Option C", "Option D"],
-    answer: 0,
-    level: "Easy",
-    why: "Explain why this answer is correct.",
-    source: ""
-  },
+// Each row: question, CORRECT answer, three wrong answers, explanation.
+const rows = [
+["What is a categorical proposition?", "A proposition that relates two classes or categories", "A question about two different subjects", "A command that gives instructions", "A sentence that expresses personal feelings", "A categorical proposition relates two classes or categories through inclusion or exclusion."],
+["What is a proposition?", "A sentence that is either true or false", "A sentence that always asks a question", "A word that names an object", "A sentence that gives a command", "A proposition, or statement, is a sentence that is either true or false. It refers to the statement's meaning or information content."],
+["Which of the following is a component of a categorical proposition?", "Quantifier", "Conclusion", "Argument", "Evidence", "The four components are quantifier, subject term, copula and predicate term."],
+["Which words function as quantifiers in standard-form categorical propositions?", "All, no and some", "Are and are not", "Because, therefore and since", "Is, was and were", "\"All\", \"no\" and \"some\" indicate the quantity of the subject class."],
+["What does the subject term represent in a categorical proposition?", "The class being discussed", "The relationship between two classes", "The quantity of the predicate", "The conclusion of an argument", "The subject term identifies the class about which the proposition makes a claim."],
+["What is the main function of the copula?", "To connect the subject term and predicate term", "To identify the number of classes", "To describe the subject term only", "To introduce an example", "The copula connects the two terms. In standard form it is \"are\" or \"are not\"."],
+["Which of the following is an example of a copula?", "Are", "Some", "Students", "Animals", "\"Are\" connects the subject and predicate terms."],
+["What does the predicate term identify?", "The class related to the subject class", "The quantifier of the proposition", "The subject class being discussed", "The quality of the proposition", "The predicate term names the class to which the subject class is related."],
+["Which sequence shows the standard order of the four components?", "Quantifier, subject, copula, predicate", "Subject, predicate, quantifier, copula", "Copula, subject, predicate, quantifier", "Predicate, quantifier, subject, copula", "The standard order is quantifier + subject term + copula + predicate term."],
+["In \"All students are learners\", what is the subject term?", "Students", "All", "Are", "Learners", "\"Students\" is the class being discussed."],
+["In \"No birds are mammals\", which word is the quantifier?", "No", "Birds", "Are", "Mammals", "\"No\" indicates the quantity of the subject class."],
+["In \"Some teachers are writers\", what is the predicate term?", "Writers", "Some", "Teachers", "Are", "\"Writers\" names the class related to the subject class."],
+["Which statement is a standard-form categorical proposition?", "Some students are athletes.", "Why are students studying?", "Study your lessons carefully.", "Students should study harder.", "It follows the standard form \"Some S are P\"."],
+["What does the quality of a categorical proposition indicate?", "Whether it is affirmative or negative", "Whether it is universal or particular", "Whether it is long or short", "Whether it contains one or two subjects", "Quality shows whether a proposition affirms or denies class membership."],
+["What does the quantity of a categorical proposition indicate?", "Whether it is universal or particular", "Whether it is affirmative or negative", "Whether the predicate is distributed", "Whether the statement is true", "Quantity shows whether the claim is about the whole or only part of the subject class."],
+["Which of the following is an affirmative proposition?", "All students are learners.", "No students are absent.", "Some birds are not animals.", "No plants are animals.", "An affirmative proposition includes all or part of the subject class in the predicate class."],
+["Which of the following is a negative proposition?", "No cats are birds.", "All humans are mortal.", "Some students are active.", "Some teachers are researchers.", "It excludes the subject class from the predicate class."],
+["A proposition that makes a claim about every member of its subject class is called:", "A universal proposition", "A particular proposition", "A singular question", "A conditional proposition", "A universal proposition refers to the entire subject class."],
+["A proposition that makes a claim about at least one member of its subject class is:", "Particular", "Universal", "Negative", "Affirmative", "A particular proposition refers to at least one member of the subject class."],
+["What does \"some\" mean in categorical logic?", "At least one", "Every member", "No member", "Exactly half", "In logic, \"some\" always means \"at least one\"."],
+["Which letter represents the universal affirmative proposition?", "A", "E", "I", "O", "The A proposition has the form \"All S are P\"."],
+["Which letter represents the universal negative proposition?", "E", "A", "I", "O", "The E proposition has the form \"No S are P\"."],
+["Which letter represents the particular affirmative proposition?", "I", "A", "E", "O", "The I proposition has the form \"Some S are P\"."],
+["Which letter represents the particular negative proposition?", "O", "A", "E", "I", "The O proposition has the form \"Some S are not P\"."],
+["What is the quantity of \"All S are P\"?", "Universal", "Particular", "Singular", "Undetermined", "It refers to every member of the subject class."],
+["What is the quality of \"No S are P\"?", "Negative", "Affirmative", "Particular", "Universal", "It denies that members of S belong to P."],
+["Which standard form expresses partial inclusion of the subject class in the predicate class?", "Some S are P", "All S are P", "No S are P", "Some S are not P", "At least one member of S belongs to P."],
+["Which standard form expresses total exclusion of the subject class from the predicate class?", "No S are P", "All S are P", "Some S are P", "Some S are not P", "No member of S belongs to P."],
+["Why do logicians use the letters A, E, I and O?", "To represent the four standard forms easily", "To identify the names of individual people", "To replace all logical arguments", "To indicate the truth of every proposition", "The letters save time and space and make logical rules easier to apply."],
+["Which two attributes do the letter names A, E, I and O reflect?", "Quality and quantity", "Subject and predicate", "Copula and quantifier", "Truth and falsity", "The four letter names are assigned according to quality and quantity."]
 ];
+
+const QUESTIONS = rows.map(([q, right, a, b, c, why]) => {
+  const options = [right, a, b, c];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q, options, answer: options.indexOf(right), why, source: "Chapter 6" };
+});
 </script>
 <script src="../assets/exam.js"></script>
 </body>

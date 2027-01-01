@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unit 6 | Logic Master</title>
+<title>Unit 6 Round 2 | Logic Master</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/exam.css">
 </head>
@@ -12,17 +12,48 @@
 <script>
 const UNIT = 6, ROUND = 2, MINUTES = 30;
 
-// Add your questions here. answer: 0 = A, 1 = B, 2 = C, 3 = D
-const QUESTIONS = [
-  {
-    q: "Sample question: replace this text",
-    options: ["Option A", "Option B", "Option C", "Option D"],
-    answer: 0,
-    level: "Easy",
-    why: "Explain why this answer is correct.",
-    source: ""
-  },
+// Each row: question, CORRECT answer, three wrong answers, explanation.
+const rows = [
+["Which statement best describes a category in categorical logic?", "A set or class of things", "A type of logical fallacy", "A conclusion drawn from evidence", "A question about a subject", "A category is a set or class of things, such as humans, animals or plants."],
+["What does the letter S represent in \"All S are P\"?", "The subject term", "The statement quality", "The standard form", "The substitution rule", "S stands for the subject term."],
+["What does the letter P represent in \"All S are P\"?", "The predicate term", "The whole proposition", "The particular quantity", "The positive quality", "P stands for the predicate term."],
+["What does total inclusion mean?", "The whole subject class is included in the predicate class", "The whole subject class is excluded from the predicate class", "Only one subject member is included in the predicate class", "The subject and predicate classes have no relation at all", "Every member of the subject class belongs to the predicate class."],
+["The quantity of a proposition is determined by how much is said about the:", "Subject class", "Predicate class", "Copula", "Argument", "Quantity depends on whether the subject class is referred to wholly or partly."],
+["Which pair contains the two universal forms?", "A and E", "I and O", "A and I", "E and O", "A (All S are P) and E (No S are P) are universal."],
+["Which pair contains the two negative forms?", "E and O", "A and I", "A and E", "I and O", "E (No S are P) and O (Some S are not P) are negative."],
+["Which attribute distinguishes \"All S are P\" from \"Some S are P\"?", "Quantity", "Quality", "Copula", "Predicate term", "Both are affirmative, but A is universal and I is particular."],
+["Which attribute distinguishes \"All S are P\" from \"No S are P\"?", "Quality", "Quantity", "Subject term", "Predicate term", "Both are universal, but A is affirmative and E is negative."],
+["How do the A and I propositions compare?", "Same quality, different quantity", "Different quality, same quantity", "Same quality and same quantity", "Different quality and quantity", "Both are affirmative; A is universal and I is particular."],
+["How do the E and O propositions compare?", "Same quality, different quantity", "Different quality, same quantity", "Same quality and same quantity", "Different quality and quantity", "Both are negative; E is universal and O is particular."],
+["How do the A and O propositions compare?", "Different quality and quantity", "Same quality and same quantity", "Same quality, different quantity", "Different quality, same quantity", "A is universal affirmative, while O is particular negative."],
+["\"Every human being is mortal\" in standard form is:", "All human beings are mortal beings.", "Some human beings are mortal beings.", "No human beings are mortal beings.", "All mortal beings are human beings.", "\"Every\" expresses total inclusion, giving an A proposition."],
+["\"Nothing that is a human is eternal\" in standard form is:", "No human beings are eternal beings.", "All human beings are eternal beings.", "Some human beings are not eternal beings.", "Some human beings are eternal beings.", "The statement excludes the whole class of humans from eternal beings."],
+["\"There exists a fish that is a shark\" is which type?", "I proposition", "A proposition", "E proposition", "O proposition", "It means \"Some fish are sharks\"."],
+["\"There are plants which are not edible\" is which type?", "O proposition", "A proposition", "E proposition", "I proposition", "It means \"Some plants are not edible things\"."],
+["Why is \"All S are not P\" not a standard form?", "It is not one of the four accepted forms", "It has no subject term in it", "It is always a false statement", "It is a question, not a statement", "The standard forms are All S are P, No S are P, Some S are P and Some S are not P."],
+["In \"All members of the Ethiopian Medical Association are people holding degrees from recognized academic institutions\", the predicate term is:", "People holding degrees from recognized academic institutions", "Members of the Ethiopian Medical Association", "Recognized academic institutions only", "All members of the Association", "The predicate term is the whole phrase that follows the copula."],
+["Distribution is an attribute of:", "The terms of a proposition", "The proposition as a whole", "The quantifier only", "The copula only", "Distribution concerns the subject and predicate terms."],
+["A term is distributed when the proposition:", "Refers to every member of its class", "Refers to some members of its class", "Places it before the copula", "States it using several words", "A distributed term covers its entire class."],
+["Which term is distributed in an A proposition?", "The subject only", "The predicate only", "Both terms", "Neither term", "All S are P distributes S only."],
+["Which term is distributed in an O proposition?", "The predicate only", "The subject only", "Both terms", "Neither term", "Some S are not P distributes P only."],
+["Which form distributes both of its terms?", "E", "A", "I", "O", "No S are P distributes both S and P."],
+["Which form distributes neither of its terms?", "I", "A", "E", "O", "Some S are P distributes no term."],
+["In \"All birds are feathery\", which term is distributed?", "Birds only", "Feathery only", "Both birds and feathery", "Neither term", "This is an A proposition, so only the subject is distributed."],
+["In \"No men are eternal\", which terms are distributed?", "Both men and eternal", "Men only", "Eternal only", "Neither term", "This is an E proposition, which distributes both terms."],
+["In \"Some politicians are liars\", which statement is correct?", "Neither term is distributed", "Only \"politicians\" is distributed", "Only \"liars\" is distributed", "Both terms are distributed", "This is an I proposition."],
+["In \"Some snakes are not poisonous\", which term is distributed?", "Poisonous", "Snakes", "Both terms", "Neither term", "This is an O proposition, which distributes its predicate."],
+["Which summary correctly describes an E proposition?", "Negative, universal, both terms distributed", "Negative, particular, predicate distributed", "Affirmative, universal, subject distributed", "Affirmative, particular, no term distributed", "No S are P is universal negative and distributes S and P."],
+["\"Some S are not P\" means that:", "At least one member of S is not in P", "No member of S is a member of P", "Every member of S is outside P", "At least one member of P is not in S", "\"Some\" means at least one."]
 ];
+
+const QUESTIONS = rows.map(([q, right, a, b, c, why]) => {
+  const options = [right, a, b, c];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q, options, answer: options.indexOf(right), why, source: "Chapter 6" };
+});
 </script>
 <script src="../assets/exam.js"></script>
 </body>

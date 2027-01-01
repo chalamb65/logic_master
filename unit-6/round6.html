@@ -1,9 +1,10 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unit 6 | Logic Master</title>
+<title>Unit 6 Round 6 | Logic Master</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/exam.css">
 </head>
@@ -12,17 +13,77 @@
 <script>
 const UNIT = 6, ROUND = 6, MINUTES = 30;
 
-// Add your questions here. answer: 0 = A, 1 = B, 2 = C, 3 = D
-const QUESTIONS = [
-  {
-    q: "Sample question: replace this text",
-    options: ["Option A", "Option B", "Option C", "Option D"],
-    answer: 0,
-    level: "Easy",
-    why: "Explain why this answer is correct.",
-    source: ""
-  },
+// Each row: question, CORRECT answer, three wrong answers, explanation.
+const rows = [
+["A student argues: \"All S are P; therefore, no non-S are P.\" Which evaluation is correct?", "Invalid because the conclusion does not follow from the premise.", "Valid by contraposition.", "Valid by conversion.", "Invalid because the premise lacks existential import.", "The premise says that every S belongs to P. It does not say that every P must be an S. Therefore, some non-S could still belong to P. The conclusion incorrectly excludes all non-S members from P. This is not a valid application of conversion, obversion, or contraposition."],
+
+["Given \"No S are P,\" a student first converts the proposition and then obverts the result. What is obtained?", "All non-P are non-S.", "All P are non-S.", "No non-P are S.", "Some non-P are not S.", "Conversion of \"No S are P\" gives \"No P are S.\" Obversion changes its quality and complements the predicate, producing \"All P are non-S.\" Therefore, the correct result is \"All P are non-S,\" not the other options."],
+
+["Consider the inference: \"All S are P; therefore, all non-P are non-S.\" Which operation establishes the conclusion, and is it valid?", "Valid contraposition of an A proposition.", "Invalid conversion of an A proposition.", "Valid obversion of an A proposition.", "Invalid contraposition of an E proposition.", "Contraposition exchanges the subject and predicate and complements both terms. Applying it to \"All S are P\" gives \"All non-P are non-S.\" A propositions permit valid contraposition, so the inference is valid."],
+
+["A proposition \"Some S are not P\" is obverted, converted, and then obverted again. What is the final result?", "Some non-P are not non-S.", "Some non-S are not non-P.", "Some P are not S.", "No non-P are S.", "First, obversion gives \"Some S are non-P.\" Conversion of this I proposition gives \"Some non-P are S.\" A final obversion gives \"Some non-P are not non-S.\" Each operation is valid."],
+
+["Suppose \"All S are P\" is false and \"No S are P\" is also false. What must be the truth value of \"Some S are P\"?", "True.", "False.", "Undetermined.", "Both true and false.", "The falsity of A guarantees that its contradictory O is true. The falsity of E guarantees that its contradictory I is true. Therefore, \"Some S are P\" must be true. This conclusion follows from the contradictory relationships, not from subalternation."],
+
+["From the Boolean standpoint, A is true and E is false. What can be concluded about I and O?", "I is undetermined and O is false.", "I is true and O is false.", "I is false and O is true.", "Both I and O are undetermined.", "A and O are contradictories, so O must be false. A and E are contraries, which is consistent with E being false. However, A does not establish the existence of S, so I remains undetermined under the Boolean standpoint."],
+
+["Under the traditional square, suppose O is false. Which complete set of truth values follows for A, E, and I?", "A true, E false, I true.", "A false, E true, I false.", "A true, E undetermined, I undetermined.", "A undetermined, E false, I true.", "O and A are contradictories, so A is true. A and E are contraries, so E is false. Since A is true, I is true by traditional subalternation."],
+
+["Under the traditional square, if I is true and A is false, what must be the truth value of O?", "False.", "True.", "Undetermined.", "It must be both true and false.", "I and O are subcontraries in the traditional square. They cannot both be false. Since I is true, however, this relationship alone does not determine O. The additional fact that A is false also does not determine O, because A and O are contradictories only in the sense that A true requires O false and A false requires O true. Therefore, O must be true."],
+
+["A student claims: \"All S are P; therefore, some P are S.\" Which statement best distinguishes the two standpoints?", "Valid in both standpoints because conversion of A is valid.", "Valid only in the Boolean standpoint because A implies I.", "Valid only in the traditional standpoint because subalternation and conversion are used.", "Invalid in both standpoints because the terms are exchanged.", "From A, traditional subalternation gives \"Some S are P.\" This I proposition can then be converted to \"Some P are S.\" The inference is therefore valid traditionally. Under the Boolean standpoint, the first step is not guaranteed because A does not establish that S exists."],
+
+["Evaluate: \"No S are P; therefore, some P are not S.\" Which assessment is correct?", "Valid under both standpoints.", "Valid only under the traditional standpoint.", "Invalid by illicit contraposition.", "Invalid by illicit conversion.", "The E premise can be converted into \"No P are S.\" Under the traditional standpoint, this E proposition can be subalternated to \"Some P are not S.\" Under the Boolean standpoint, that particular conclusion is not guaranteed because the universal premise does not establish the existence of P. Therefore, the inference is valid only traditionally."],
+
+["A student reasons: \"Some S are P; therefore, some non-P are not non-S.\" Which operation is being attempted, and what is its status?", "Valid contraposition of an I proposition.", "Invalid conversion of an I proposition.", "Valid obversion of an I proposition.", "Invalid contraposition of an I proposition.", "The conclusion exchanges the subject and predicate and complements both terms. This is contraposition. However, I propositions do not permit valid contraposition. Therefore, the inference commits illicit contraposition."],
+
+["Which statement correctly explains why the inference \"All S are P; therefore, some S are P\" is not unconditionally valid from the Boolean standpoint?", "A propositions are always false when S is empty.", "The premise may be true even when no S exists, while the conclusion requires at least one S.", "The conclusion changes the predicate term.", "A and I are contradictories.", "The Boolean interpretation allows a universal proposition to be true even when its subject class is empty. The particular conclusion asserts that at least one S exists. Since the premise does not guarantee existence, the inference commits the existential fallacy."],
+
+["Given \"Some S are P\" is false, which combination is necessarily correct under the Boolean standpoint?", "E true, A undetermined, O undetermined.", "E false, A true, O false.", "E true, A false, O true.", "E undetermined, A undetermined, O true.", "The I proposition is contradictory to E, so E must be true. I is also contradictory to O, so O must be true. A and E are contraries, so if E is true, A must be false. Thus, E is true, A is false, and O is true."],
+
+["Consider the following two premises: \"All S are P\" and \"No P are R.\" Which conclusion is logically guaranteed without assuming that S exists?", "Some S are not R.", "No S are R.", "Some R are not S.", "All R are non-S.", "Every S is included in P, and P is entirely excluded from R. Therefore, no S can be a member of R. This supports the universal conclusion \"No S are R\" without asserting that any S exists."],
+
+["A student claims that \"No S are P\" is equivalent to \"All S are non-P.\" Which explanation is correct?", "They are equivalent because the second is the obverse of the first.", "They are equivalent only under the traditional standpoint.", "They are equivalent because E propositions can be converted into A propositions.", "They are not equivalent because the second is particular.", "Obversion changes the quality of a proposition and complements its predicate. The E proposition \"No S are P\" becomes the A proposition \"All S are non-P.\" Obversion preserves logical equivalence and is valid for all four categorical forms."],
+
+["Which of the following arguments contains an existential fallacy rather than a contradiction or an illicit operation?", "All S are P; therefore, some S are P.", "All S are P; therefore, some S are not P.", "All S are P; therefore, all P are S.", "Some S are P; therefore, some non-P are non-S.", "The first inference moves from a universal A proposition to a particular I proposition. Under the Boolean standpoint, the premise does not establish that any S exists. The second conclusion contradicts A, the third commits illicit conversion, and the fourth commits illicit contraposition."],
+
+["A proposition is known to be an O proposition. Its subject term is undistributed and its predicate term is distributed. Which transformation produces an equivalent proposition while changing both its quality and predicate term?", "Conversion.", "Contraposition.", "Obversion.", "Subalternation.", "Obversion changes the quality of a categorical proposition and replaces its predicate with its complement. It is valid for A, E, I, and O propositions. Conversion exchanges terms, while contraposition exchanges and complements both terms."],
+
+["Evaluate the following: \"All S are non-P; therefore, no S are P.\" What is the correct explanation?", "Invalid because it is an illicit conversion.", "Valid because it is the obverse of an A proposition.", "Valid only under the traditional standpoint.", "Invalid because it commits the existential fallacy.", "The premise is an A proposition whose predicate is non-P. Its obverse is an E proposition: \"No S are P.\" Since obversion is valid, the inference preserves meaning and truth value under both standpoints."],
+
+["If \"No S are P\" is false, which proposition must be true, and what further conclusion follows from its truth under the traditional standpoint?", "I is true, and A must be false.", "A is true, and O must be false.", "O is true, and E must be false.", "I is true, and O must be true.", "E and I are contradictories, so if E is false, I is true. Since E is false, A cannot be determined by the contrary relationship alone. The truth of I also does not establish O. Therefore, the only necessary conclusion is I true; the remaining options claim more than the information guarantees."],
+
+["A student applies contraposition to \"No S are P\" and obtains \"No non-P are non-S.\" What is the correct assessment?", "Valid because E propositions permit contraposition.", "Invalid because E propositions do not permit valid contraposition.", "Valid because it is equivalent to conversion.", "Invalid because it commits illicit conversion.", "The operation exchanges the terms and complements both. This is contraposition. However, E propositions do not permit valid contraposition. The fact that the operation is performed correctly does not make the resulting inference logically valid."],
+
+["Suppose \"All S are P\" is true. A student concludes that \"Some S are P\" is true and then converts it to \"Some P are S.\" What is the correct assessment under the Boolean standpoint?", "The complete inference is valid because conversion is valid for I propositions.", "The complete inference is invalid because the first step is not guaranteed, even though the second step is valid.", "The complete inference is invalid because I propositions cannot be converted.", "The complete inference is valid only if A and I are contradictories.", "The first step from A to I is not guaranteed under the Boolean standpoint because A does not establish that S exists. However, if I were known to be true, its conversion to \"Some P are S\" would be valid. Therefore, the overall argument is invalid because its first step commits the existential fallacy."],
+
+["Which combination of transformations correctly produces the contrapositive of \"All S are P\"?", "Exchange the terms only.", "Complement the subject and predicate without exchanging them.", "Change the quality and complement the predicate only.", "Exchange the terms and complement both terms.", "Contraposition requires two actions: exchange the subject and predicate, and complement both terms. Therefore, \"All S are P\" becomes \"All non-P are non-S.\" Simply exchanging the terms would be conversion, not contraposition."],
+
+["If \"Some S are not P\" is true, what follows about its obverse and its contradictory?", "Its obverse is true, and its contradictory is false.", "Its obverse is false, and its contradictory is true.", "Both are true.", "Both are false.", "Obversion preserves truth value, so the obverse \"Some S are non-P\" is true. The contradictory of the original O proposition is A: \"All S are P.\" Since the original is true, its contradictory must be false."],
+
+["Under the traditional square, A is false and E is false. What must be the values of I and O?", "Both must be true.", "I is true, while O is undetermined.", "I is undetermined, while O is true.", "Both remain undetermined.", "A false makes O true because A and O are contradictories. E false makes I true because E and I are contradictories. Therefore, both particular propositions are true. This is consistent with the traditional subcontrary relationship."],
+
+["Which statement about the relationship between A and E is correct in both the Boolean and traditional squares?", "They are contradictories and must always have opposite truth values.", "They are contraries: they cannot both be true, but they may both be false.", "They are subcontraries and cannot both be false.", "They are related by valid conversion.", "A and E are contrary propositions in both squares. They cannot both be true, but they can both be false. Their relationship differs from contradiction, which always requires opposite truth values."],
+
+["A Venn diagram for an A proposition shades the region of S outside P. What additional information is required to represent the corresponding I proposition under the Boolean standpoint?", "An X must be placed in the overlap, but that existence is not supplied by the A proposition.", "An X must be placed outside both circles.", "The shaded region must be changed into an X.", "No additional information is required because shading proves existence.", "Shading the S-only region represents the A proposition by showing that no S exists outside P. The I proposition requires an X in the overlap to show that at least one S is also P. Shading does not establish that such a member exists."],
+
+["Consider: \"Some S are P; therefore, some S are not non-P.\" Which operation justifies the inference?", "Conversion.", "Contraposition.", "Obversion.", "Subalternation.", "The original I proposition is \"Some S are P.\" Obversion changes its quality to negative and complements the predicate, producing \"Some S are not non-P.\" This is a valid obversion and preserves the original truth value."],
+
+["A student argues: \"No S are P; therefore, all S are non-P; therefore, all non-P are S.\" At which step does the reasoning become invalid?", "The first step, because obversion is invalid for E propositions.", "The second step, because it is an invalid conversion of an A proposition.", "Both steps are valid.", "The first step commits the existential fallacy.", "The first step is valid: obverting \"No S are P\" gives \"All S are non-P.\" The second step exchanges the terms of an A proposition, producing \"All non-P are S.\" A propositions do not permit valid conversion, so that second step commits illicit conversion."],
+
+["Which statement correctly distinguishes illicit conversion from illicit contraposition?", "Illicit conversion exchanges terms in an invalid form, while illicit contraposition exchanges and complements both terms in an invalid form.", "Illicit conversion complements both terms, while illicit contraposition changes only the quality.", "Both fallacies occur only when a universal premise leads to a particular conclusion.", "Illicit conversion occurs only with E propositions, while illicit contraposition occurs only with A propositions.", "Illicit conversion is an invalid application of simple term exchange, such as converting A or O propositions. Illicit contraposition is an invalid application of term exchange plus complementation, such as contraposing E or I propositions. They are different formal errors."],
+
+["A proposition \"All S are P\" is true. Which statement must be false, regardless of whether S exists?", "Some S are P.", "No S are P.", "All P are S.", "Some P are S.", "The E proposition \"No S are P\" is the contrary of A. Since A is true, E must be false. The particular propositions may remain undetermined under Boolean interpretation, and the reverse universal inclusion is not guaranteed."]
 ];
+
+const QUESTIONS = rows.map(([q, right, a, b, c, why]) => {
+  const options = [right, a, b, c];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q, options, answer: options.indexOf(right), why, source: "Chapter 6" };
+});
 </script>
 <script src="../assets/exam.js"></script>
 </body>

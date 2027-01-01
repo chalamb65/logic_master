@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Unit 6 | Logic Master</title>
+<title>Unit 6 Round 3 | Logic Master</title>
 <link rel="stylesheet" href="../assets/style.css">
 <link rel="stylesheet" href="../assets/exam.css">
 </head>
@@ -12,17 +12,48 @@
 <script>
 const UNIT = 6, ROUND = 3, MINUTES = 30;
 
-// Add your questions here. answer: 0 = A, 1 = B, 2 = C, 3 = D
-const QUESTIONS = [
-  {
-    q: "Sample question: replace this text",
-    options: ["Option A", "Option B", "Option C", "Option D"],
-    answer: 0,
-    level: "Easy",
-    why: "Explain why this answer is correct.",
-    source: ""
-  },
+// Each row: question, CORRECT answer, three wrong answers, explanation.
+const rows = [
+["Which type of proposition is \"No musicians are people who dislike music\"?", "E proposition", "A proposition", "I proposition", "O proposition", "It has the form \"No S are P\"."],
+["How is \"All S are P\" shown in a Venn diagram?", "Shade the part of S outside P", "Shade the overlap of S and P", "Place an X in the overlap", "Place an X in S outside P", "No member of S lies outside P, so that region is empty."],
+["How is \"No S are P\" shown in a Venn diagram?", "Shade the overlap of S and P", "Shade the part of S outside P", "Shade the part of P outside S", "Place an X outside both circles", "The region shared by S and P is empty."],
+["How is \"It is false that all A are B\" diagrammed?", "Place an X in A outside B", "Shade the part of A outside B", "Place an X in the overlap", "Shade the overlap of A and B", "It does the opposite of shading for \"All A are B\"."],
+["How is \"It is false that some A are B\" diagrammed?", "Shade the overlap of A and B", "Place an X in the overlap", "Shade the part of A outside B", "Place an X in A outside B", "It does the opposite of placing an X for \"Some A are B\"."],
+["What does shading a region of a Venn diagram mean?", "The region has no members", "The region has exactly one member", "The region contains every member", "The region's membership is unknown", "Shading marks a region as empty."],
+["Where is the X placed for \"Some S are P\"?", "In the overlap of S and P", "Outside both circles", "In S outside P", "In P outside S", "At least one member belongs to both classes."],
+["Which is the contradictory of \"All S are P\"?", "Some S are not P", "No S are P", "Some S are P", "No P are S", "A and O always have opposite truth values."],
+["In the traditional square, how are A and E related?", "Contrary", "Contradictory", "Subcontrary", "Subalternation", "They cannot both be true, but both can be false."],
+["In the traditional square, how are I and O related?", "Subcontrary", "Contradictory", "Contrary", "Subalternation", "They cannot both be false, but both can be true."],
+["In the Boolean standpoint, why can't a universal premise establish a particular conclusion?", "It does not establish that the subject class has members", "Universal propositions are always false", "Particular propositions have no predicate term", "Universal propositions cannot be diagrammed", "Boolean universal propositions have no existential import."],
+["What is the converse of \"No S are P\"?", "No P are S", "All P are S", "Some P are not S", "Some P are S", "Conversion switches the subject and predicate."],
+["\"All cats are animals. Therefore, all animals are cats.\" What is the error?", "Illicit conversion", "Illicit contraposition", "Existential fallacy", "Illicit subalternation", "An A proposition cannot be validly converted."],
+["What is the obverse of \"All S are P\"?", "No S are non-P", "Some S are P", "No P are S", "All non-S are non-P", "Change the quality and replace P with its complement."],
+["What is the obverse of \"Some S are not P\"?", "Some S are non-P", "No S are non-P", "All S are non-P", "Some non-S are P", "The O proposition becomes an I proposition with non-P."],
+["What is the contrapositive of \"All S are P\"?", "All non-P are non-S", "All P are S", "No S are non-P", "Some non-P are non-S", "Switch the terms and replace both with their complements."],
+["Which inference commits illicit contraposition?", "No S are P; so no non-P are non-S", "All S are P; so all non-P are non-S", "Some S are not P; so some non-P are not non-S", "Some S are P; so some P are S", "Contraposition is not valid for E propositions."],
+["Which propositions can be validly contraposed?", "A and O", "E and I", "A and E", "I and O", "A and O can be validly contraposed; E and I cannot."],
+["An argument with one premise and one conclusion is called:", "An immediate inference", "A categorical syllogism", "A contradictory relation", "A Venn diagram", "An immediate inference goes directly from one premise to the conclusion."],
+["Which situation illustrates the existential fallacy?", "Concluding that something exists from a premise that does not establish it", "Switching the terms of an E proposition", "Changing an affirmative proposition into a negative one", "Using two overlapping circles in a diagram", "The conclusion has existential import that the premise lacks."],
+["From the Boolean standpoint, evaluate: \"All S are P. Therefore, some S are P.\"", "Invalid: the premise does not establish that S exists", "Valid: A and I are subalterns", "Valid: both propositions are affirmative", "Invalid: the terms are reversed", "This commits the existential fallacy."],
+["Why is this valid? \"Some teachers are researchers. So some researchers are teachers.\"", "It is a valid conversion of an I proposition", "It is a contraposition", "It changes the quality of the premise", "It uses subalternation", "An I proposition can be validly converted."],
+["Which inference is valid by conversion?", "No birds are mammals; so no mammals are birds", "All birds are animals; so all animals are birds", "Some birds are not mammals; so some mammals are not birds", "All mammals are animals; so all non-mammals are non-animals", "E propositions can be validly converted."],
+["\"Some S are not P. Therefore, some P are not S.\" Which fallacy is this?", "Illicit conversion", "Existential fallacy", "Illicit contraposition", "Illicit subalternation", "An O proposition cannot be validly converted."],
+["In the modern square, if an A proposition is true, the corresponding E proposition is:", "Logically undetermined", "Necessarily true", "Necessarily false", "Contradictory to it", "The modern square gives no relation between A and E."],
+["In the modern square, if an I proposition is false, the corresponding E proposition is:", "True", "False", "Logically undetermined", "Subcontrary to it", "E and I are contradictories, so their truth values are opposite."],
+["Where is the X placed for \"Some S are not P\"?", "In S outside P", "In the overlap of S and P", "In P outside S", "Outside both circles", "At least one member of S is outside P."],
+["Which is equivalent to \"It is false that all S are P\" in the Boolean standpoint?", "Some S are not P", "No S are P", "Some S are P", "All S are non-P", "Denying an A proposition gives its contradictory O."],
+["If an A proposition is true, its contradictory O proposition is:", "False", "True", "Logically undetermined", "True only traditionally", "Contradictories have opposite truth values."],
+["Changing \"No S are P\" into \"All S are non-P\" is which operation?", "Obversion", "Conversion", "Contraposition", "Subalternation", "Obversion changes the quality and uses the predicate's complement."]
 ];
+
+const QUESTIONS = rows.map(([q, right, a, b, c, why]) => {
+  const options = [right, a, b, c];
+  for (let i = 3; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [options[i], options[j]] = [options[j], options[i]];
+  }
+  return { q, options, answer: options.indexOf(right), why, source: "Chapter 6" };
+});
 </script>
 <script src="../assets/exam.js"></script>
 </body>
