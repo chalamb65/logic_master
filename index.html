@@ -1,98 +1,433 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Digi-Bridge Logic Master | Scroll to Skill</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
 
-<link rel="stylesheet" href="assets/style.css">
+  <title>Digi-Bridge | Logic & Critical Thinking</title>
 
-<!-- PWA configuration -->
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#101827">
+  <meta name="description"
+    content="Study Logic and Critical Thinking with Digi-Bridge. Learn, practice and prepare for examinations.">
+
+  <meta name="theme-color" content="#071333">
+
+  <link rel="stylesheet" href="assets/style.css">
+  <link rel="manifest" href="manifest.json">
 </head>
+
 <body>
-<header class="nav">
-  <div class="wrap">
-    <a class="brand" href="#home"><img src="assets/logo.png" alt="" width="44" height="44" style="object-fit:contain"><span><b>Digi-Bridge</b><small>Logic Master</small></span></a>    <button id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
-    <nav id="menu">
-      <a href="#home">Home</a><a href="#about">About</a><a href="#progress">Progress</a>
-      <button id="themeBtn">Dark mode</button>
-    </nav>
-  </div>
-</header>
 
-<main id="home">
-  <section class="hero">
-    <div class="wrap two">
-      <div>
-        <h1>Master Logic and Critical Thinking. Think Beyond Limits.</h1>
-        <p>Challenge your thinking, strengthen your reasoning skills, and prepare confidently for your Logic final examination with 500+ carefully organized practice questions.</p>
-        <a class="btn" href="#units">Start practicing</a>
-        <a class="btn ghost" href="#units">Explore units</a>
+  <!-- HEADER -->
+  <header class="nav" id="site-header">
+    <div class="wrap nav-inner">
+
+      <a class="brand" href="#home" aria-label="Digi-Bridge home">
+        <img src="assets/logo.png" alt="Digi-Bridge logo">
+        <span>
+          <b>Digi-Bridge</b>
+          <small>Learn • Practice • Succeed</small>
+        </span>
+      </a>
+
+      <div class="course-identity">
+        <span class="course-identity-dot"></span>
+        <span>
+          <small>NOW STUDYING</small>
+          <strong>Logic & Critical Thinking</strong>
+        </span>
       </div>
-      <div class="proof">
-        <p><span>Premise 1</span>If I practice, then I improve.</p>
-        <p><span>Premise 2</span>I practice.</p>
-        <hr>
-        <p id="answer" aria-live="polite">What follows?</p>
-        <div><button data-ok="1">I improve</button><button data-ok="0">I do not improve</button></div>
-      </div>
+
+      <button class="menu-toggle" id="menuBtn"
+        aria-expanded="false"
+        aria-controls="menu"
+        aria-label="Open navigation menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="menu" class="main-menu">
+        <a class="active" href="#home">Home</a>
+        <a href="#units">Logic Units</a>
+        <a href="#progress">Progress</a>
+        <a href="#more-courses">More Courses</a>
+
+        <button id="themeBtn" class="theme-toggle"
+          aria-label="Toggle light and dark theme">
+          ◐
+        </button>
+      </nav>
+
     </div>
-  </section>
+  </header>
 
-  <ul class="stats wrap">
-    <li><b>500+</b>practice questions</li><li><b>3</b>Logic units</li>
-    <li><b>3</b>difficulty levels</li><li><b>30</b>questions per round</li>
-  </ul>
 
-  <section class="wrap" id="units">
-    <h2>Choose a unit</h2>
-    <div class="grid" id="unitGrid"></div>
-  </section>
+  <!-- MAIN -->
+  <main id="home">
 
-  <section class="wrap" id="progress">
-    <h2>Your progress</h2>
-    <p id="progressText"></p>
-    <progress id="overall" max="100" value="0" aria-label="Overall progress"></progress>
-  </section>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="wrap hero-layout">
 
-  <section class="wrap" id="about">
-    <h2>Three levels to master Logic</h2>
-    <p>Digi-Bridge Logic Master helps freshman students master Logic and target a score of 45+ on the final exam. Build your foundation with Basic rounds, sharpen your understanding with Medium rounds, and challenge your reasoning with Advanced rounds.</p>
-    <dl class="levels">
-      <div class="easy"><dt>Easy</dt><dd>Definitions, terminology, and fundamental concepts.</dd></div>
-      <div class="med"><dt>Medium</dt><dd>Conceptual understanding, comparisons, and application.</dd></div>
-      <div class="adv"><dt>Advanced</dt><dd>Complex reasoning, argument analysis, and critical thinking.</dd></div>
-    </dl>
-  </section>
+        <div class="hero-content">
 
-  <section class="quote">
-    <blockquote>Great thinkers are not born. They are developed through practice.</blockquote>
-    <p>Scroll to Skill.</p>
-  </section>
-</main>
+          <div class="hero-label">
+            <span class="hero-dot"></span>
+            DIGI-BRIDGE ACTIVE COURSE
+          </div>
 
-<footer>Digi-Bridge Logic Master. Practice. Think. Improve. Excel.</footer>
+          <h1>
+            Logic &
+            <span>Critical Thinking.</span>
+          </h1>
 
-<dialog id="dlg">
-  <h3 id="dlgTitle"></h3>
-  <p>Examination rounds for this unit are not added yet.</p>
-  <form method="dialog"><button class="btn">Close</button></form>
-</dialog>
-<script src="assets/app.js"></script>
-<script src="assets/install.js"></script>
+          <p class="hero-description">
+            Welcome to your Logic and Critical Thinking learning
+            space. Develop your reasoning skills, understand
+            important concepts, practice challenging questions,
+            and prepare confidently for your examinations.
+          </p>
 
-<!-- Register offline service worker -->
-<script>
-if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./service-worker.js")
-      .then(() => console.log("PWA service worker registered!"))
-      .catch(error => console.error("Service worker error:", error));
-  });
-}
-</script>
+          <div class="hero-actions">
+            <a href="#units" class="btn hero-primary">
+              Explore Logic Units <span>→</span>
+            </a>
+
+            <a href="#progress" class="hero-secondary">
+              View My Progress
+            </a>
+          </div>
+
+          <div class="hero-highlights">
+            <div>
+              <strong>03</strong>
+              <span>Available Units</span>
+            </div>
+
+            <div>
+              <strong>03</strong>
+              <span>Difficulty Levels</span>
+            </div>
+
+            <div>
+              <strong>24/7</strong>
+              <span>Learn Anytime</span>
+            </div>
+          </div>
+
+        </div>
+
+
+        <!-- DAILY LOGIC CHALLENGE -->
+        <div class="hero-visual">
+          <div class="proof">
+
+            <div class="proof-heading">
+              <span class="proof-icon">✦</span>
+              <span>DAILY THINKING CHALLENGE</span>
+            </div>
+
+            <h3>Think. Analyze. Discover.</h3>
+
+            <p>
+              <span>PREMISE 1</span>
+              If I practice, then I improve.
+            </p>
+
+            <p>
+              <span>PREMISE 2</span>
+              I practice.
+            </p>
+
+            <div class="proof-divider"></div>
+
+            <p id="answer" aria-live="polite">
+              What follows from these premises?
+            </p>
+
+            <div class="proof-options">
+              <button type="button" data-ok="1">
+                I improve
+              </button>
+
+              <button type="button" data-ok="0">
+                I do not improve
+              </button>
+            </div>
+
+            <div class="proof-footer">
+              <span>LOGIC & CRITICAL THINKING</span>
+              <span>01 / 01</span>
+            </div>
+
+          </div>
+
+          <div class="hero-decoration hero-decoration-one"></div>
+          <div class="hero-decoration hero-decoration-two"></div>
+        </div>
+
+      </div>
+    </section>
+
+
+    <!-- STATISTICS -->
+    <ul class="stats wrap">
+
+      <li>
+        <b>03</b>
+        Available Units
+      </li>
+
+      <li>
+        <b>01</b>
+        Active Course
+      </li>
+
+      <li>
+        <b>03</b>
+        Difficulty Levels
+      </li>
+
+      <li>
+        <b>24/7</b>
+        Learning Access
+      </li>
+
+    </ul>
+
+
+    <!-- LOGIC COURSE -->
+    <section class="wrap courses-section" id="units">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">YOUR ACTIVE COURSE</span>
+          <h2>Logic & Critical Thinking</h2>
+          <p>
+            Explore the units, test your understanding,
+            and strengthen your reasoning skills.
+          </p>
+        </div>
+      </div>
+
+      <!-- JavaScript generates the existing unit cards here -->
+      <div class="grid" id="unitGrid"></div>
+
+    </section>
+
+
+    <!-- FUTURE COURSES -->
+    <section class="wrap more-courses-section" id="more-courses">
+
+      <div class="section-heading">
+        <div>
+          <span class="section-label">MORE LEARNING OPPORTUNITIES</span>
+          <h2>More Courses Are Coming</h2>
+          <p>
+            We are preparing additional learning materials
+            to expand your Digi-Bridge experience.
+          </p>
+        </div>
+
+        <span class="coming-soon-label">
+          <span></span>
+          EXPANDING SOON
+        </span>
+      </div>
+
+<div class="coming-soon-grid">
+
+  <article class="future-course">
+    <div class="future-icon">📐</div>
+    <h3>Mathematics</h3>
+    <span class="future-status">Coming Soon</span>
+  </article>
+
+  <article class="future-course">
+    <div class="future-icon">🗣️</div>
+    <h3>Communicative English</h3>
+    <span class="future-status">Coming Soon</span>
+  </article>
+
+  <article class="future-course">
+    <div class="future-icon">🧠</div>
+    <h3>General Psychology</h3>
+    <span class="future-status">Coming Soon</span>
+  </article>
+
+  <article class="future-course">
+    <div class="future-icon">⚛️</div>
+    <h3>General Physics</h3>
+    <span class="future-status">Coming Soon</span>
+  </article>
+
+  <article class="future-course">
+    <div class="future-icon">🌍</div>
+    <h3>Geography of Ethiopia and the Horn</h3>
+    <span class="future-status">Coming Soon</span>
+  </article>
+
+  <article class="future-course">
+    <div class="future-icon">📚</div>
+    <h3>Other Freshman Courses</h3>
+    <span class="future-status">Coming Soon</span>
+  </article>
+
+</div>
+
+      <div class="telegram-banner">
+        <div class="telegram-content">
+          <span class="section-label">STAY CONNECTED</span>
+          <h3>Stay Updated with Digi-Bridge</h3>
+          <p>
+            Follow our Telegram channel for new courses,
+            learning resources, announcements and updates.
+          </p>
+        </div>
+
+        <a
+          href="https://t.me/digi_bridge"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="telegram-button">
+          <span>✈</span>
+          Visit Our Telegram
+          <span>↗</span>
+        </a>
+      </div>
+
+    </section>
+
+
+    <!-- PROGRESS -->
+    <section class="wrap progress-section" id="progress">
+
+      <span class="section-label">YOUR ACHIEVEMENTS</span>
+
+      <h2>Your Learning Progress</h2>
+
+      <p id="progressText">
+        Your learning progress will appear here.
+      </p>
+
+      <progress
+        id="overall"
+        max="100"
+        value="0"
+        aria-label="Overall learning progress">
+      </progress>
+
+    </section>
+
+
+    <!-- LEARNING LEVELS -->
+    <section class="wrap about-section" id="about">
+
+      <span class="section-label">KEEP IMPROVING</span>
+
+      <h2>Three Levels to Master Logic</h2>
+
+      <p>
+        Build your foundation with Basic rounds, sharpen your
+        understanding with Medium rounds, and challenge your
+        reasoning with Advanced rounds.
+      </p>
+
+      <dl class="levels">
+
+        <div class="easy">
+          <dt>Easy</dt>
+          <dd>
+            Definitions, terminology, and fundamental concepts.
+          </dd>
+        </div>
+
+        <div class="med">
+          <dt>Medium</dt>
+          <dd>
+            Conceptual understanding, comparisons, and application.
+          </dd>
+        </div>
+
+        <div class="adv">
+          <dt>Advanced</dt>
+          <dd>
+            Complex reasoning, argument analysis, and critical thinking.
+          </dd>
+        </div>
+
+      </dl>
+
+    </section>
+
+
+    <!-- MOTIVATION -->
+    <section class="quote">
+
+      <blockquote>
+        Great thinkers are not born. They are developed through practice.
+      </blockquote>
+
+      <p>Scroll to Skill.</p>
+
+    </section>
+
+  </main>
+
+
+  <!-- FOOTER -->
+  <footer>
+
+    <strong>Digi-Bridge</strong>
+
+    <p>Learn. Practice. Improve. Excel.</p>
+
+    <a
+      href="https://t.me/digi_bridge"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="footer-telegram">
+      <span>✈</span> Connect with Digi-Bridge on Telegram ↗
+    </a>
+
+    <small class="footer-copy">
+      © 2026 Digi-Bridge. All rights reserved.
+    </small>
+
+  </footer>
+
+
+  <!-- DIALOG -->
+  <dialog id="dlg">
+
+    <h3 id="dlgTitle"></h3>
+
+    <p>Examination rounds for this unit are not added yet.</p>
+
+    <form method="dialog">
+      <button class="btn">Close</button>
+    </form>
+
+  </dialog>
+
+
+  <!-- SCRIPTS -->
+  <script src="assets/app.js"></script>
+  <script src="assets/install.js"></script>
+
+  <!-- SERVICE WORKER -->
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+          .then(() => console.log("PWA service worker registered!"))
+          .catch(error =>
+            console.error("Service worker error:", error)
+          );
+      });
+    }
+  </script>
 
 </body>
 </html>

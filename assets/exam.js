@@ -1,101 +1,506 @@
+
 const $ = id => document.getElementById(id);
+
 const store = {
-  get(k){ try { return localStorage.getItem(k); } catch { return null; } },
-  set(k,v){ try { localStorage.setItem(k,v); } catch {} }
+  get(k) {
+    try { return localStorage.getItem(k); }
+    catch { return null; }
+  },
+  set(k, v) {
+    try { localStorage.setItem(k, v); }
+    catch {}
+  }
 };
-if (store.get("theme")) document.documentElement.dataset.theme = store.get("theme");
-const esc = s => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+
+if (store.get("theme")) {
+  document.documentElement.dataset.theme = store.get("theme");
+}
+
+const esc = s => String(s).replace(/[&<>"']/g, c => ({
+  "&": "&amp;",
+  "<": "&lt;",
+  ">": "&gt;",
+  '"': "&quot;",
+  "'": "&#39;"
+}[c]));
+
 const app = $("app");
 
-// Round list page
+// ======================================
+// ROUND SELECTION PAGE
+// ======================================
+
 if (typeof QUESTIONS === "undefined") {
-  const card = r => {
-    const v = store.get(`score-${UNIT}-${r}`);
-    return `<article class="unit" style="--c:#2457ff"><h3>Round ${r}</h3>
-      <p>${v === null ? "Not attempted" : "Last score: " + v + "%"}</p>
-      <a class="btn" href="round${r}.html">Start exam</a></article>`;
-  };
-  app.innerHTML = `<a href="../index.html">← Back to home</a><h1>Unit ${UNIT}: choose a round</h1>` +
-    ["Basic","Medium","Advanced"].map((g,k) => `<h2 style="margin-top:28px">${g}</h2><div class="grid">${card(2*k+1)}${card(2*k+2)}</div>`).join("");
-} else startExam();
 
-function startExam(){
-  const n = QUESTIONS.length, picked = Array(n).fill(null), marked = Array(n).fill(false);
-  const end = Date.now() + MINUTES * 60000;
-  let i = 0, done = false;
+  const levels = [
+    { name: "Basic", description: "Build your foundation.", icon: "🌱", first: 1 },
+    { name: "Medium", description: "Strengthen your understanding.", icon: "⚡", first: 3 },
+    { name: "Advanced", description: "Challenge your critical thinking.", icon: "🎯", first: 5 }
+  ];
+
+  function roundCard(r, level) {
+    const score = store.get(`score-${UNIT}-${r}`);
+    const attempted = score !== null;
+
+    return `
+      <article class="round-card">
+        <div class="round-card-top">
+          <span class="round-number">ROUND ${String(r).padStart(2, "0")}</span>
+          <span class="round-status ${attempted ? "completed" : ""}">
+            ${attempted ? "✓ Attempted" : "Not attempted"}
+          </span>
+        </div>
+
+        <h3>Round ${r}</h3>
+        <p>${level.name} practice questions</p>
+
+        <div class="round-score">
+          <span>Last score</span>
+          <strong>${attempted ? score + "%" : "—"}</strong>
+        </div>
+
+        <a class="round-start" href="round${r}.html">
+          ${attempted ? "Try again" : "Start round"}
+          <span>→</span>
+        </a>
+      </article>
+    `;
+  }
+
+  app.innerHTML = `
+    <div class="round-page">
+
+      <header class="exam-header">
+        <a class="exam-brand" href="../index.html">
+          <span class="exam-logo">DB</span>
+          <span>Digi-Bridge<small>LEARN • PRACTICE • BUILD</small></span>
+        </a>
+
+        <a class="back-link" href="../index.html">← Home</a>
+      </header>
+
+      <section class="round-hero">
+        <span class="eyebrow">LOGIC & CRITICAL THINKING</span>
+        <h1>Unit ${UNIT}<span> Practice Center</span></h1>
+        <p>
+          Choose a difficulty level and begin challenging your
+          understanding through practice.
+        </p>
+
+        <div class="round-summary">
+          <div><strong>06</strong><span>Rounds</span></div>
+          <div><strong>03</strong><span>Difficulty levels</span></div>
+          <div><strong>∞</strong><span>Practice again</span></div>
+        </div>
+      </section>
+
+      <section class="round-content">
+        <div class="round-heading">
+          <div>
+            <span class="eyebrow">YOUR LEARNING JOURNEY</span>
+            <h2>Choose your challenge</h2>
+          </div>
+          <span class="round-total">6 AVAILABLE ROUNDS</span>
+        </div>
+
+        ${levels.map(level => `
+          <section class="level-section">
+            <div class="level-heading">
+              <div class="level-icon">${level.icon}</div>
+              <div>
+                <h2>${level.name}</h2>
+                <p>${level.description}</p>
+              </div>
+              <span class="level-range">
+                Rounds ${level.first}–${level.first + 1}
+              </span>
+            </div>
+
+            <div class="round-grid">
+              ${roundCard(level.first, level)}
+              ${roundCard(level.first + 1, level)}
+            </div>
+          </section>
+        `).join("")}
+
+      </section>
+
+      <footer class="exam-footer">
+        <strong>Digi-Bridge</strong>
+        <span>Learn • Practice • Build</span>
+      </footer>
+
+    </div>
+  `;
+
+} else {
+  startExam();
+}
+
+
+// ======================================
+// EXAM FUNCTIONALITY
+// ======================================
+
+function startExam() {
+
+  const n = QUESTIONS.length;
+  const picked = Array(n).fill(null);
+  const marked = Array(n).fill(false);
   const shown = Array(n).fill(false);
-  const level = ["Basic","Medium","Advanced"][Math.floor((ROUND-1)/2)];
-  app.innerHTML = `<div class="bar"><a href="index.html">← Rounds</a><b>Unit ${UNIT}, Round ${ROUND}</b><b id="time"></b></div>
-    <p id="count"></p><progress id="prog" max="${n}" aria-label="Answered questions"></progress>
-    <div class="exam"><section class="box"><div id="q"></div>
-      <div class="controls"><button id="prev">← Previous</button><button id="flag"></button><button id="next">Next →</button></div></section>
-      <aside class="box"><b>Questions</b><div class="nums" id="nums"></div>
-      <p style="display:flex;gap:16px">
-  <span><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#16a36a;vertical-align:middle"></span> Answered</span>
-  <span><span style="display:inline-block;width:14px;height:14px;border-radius:4px;background:#e59a0b;vertical-align:middle"></span> Marked</span>
-</p><button class="btn" id="submit">Submit exam</button></aside></div>
-    <dialog id="dlg"><p id="msg"></p><button id="no">Keep working</button> <button class="btn" id="yes">Submit</button></dialog>`;
 
-  function draw(){
+  const end = Date.now() + MINUTES * 60000;
+
+  let i = 0;
+  let done = false;
+  let timer;
+
+  const level = ["Basic", "Medium", "Advanced"][
+    Math.floor((ROUND - 1) / 2)
+  ];
+
+  app.innerHTML = `
+    <div class="exam-page">
+
+      <header class="exam-header">
+        <a class="exam-brand" href="../index.html">
+          <span class="exam-logo">DB</span>
+          <span>Digi-Bridge<small>LOGIC & CRITICAL THINKING</small></span>
+        </a>
+
+        <a class="back-link" href="index.html">← All rounds</a>
+      </header>
+
+      <section class="exam-intro">
+        <div>
+          <span class="eyebrow">${level.toUpperCase()} CHALLENGE</span>
+          <h1>Unit ${UNIT} <span>·</span> Round ${ROUND}</h1>
+          <p>Read carefully, think critically, and choose your answer.</p>
+        </div>
+
+        <div class="timer-card">
+          <span>TIME REMAINING</span>
+          <strong id="time">00:00</strong>
+        </div>
+      </section>
+
+      <section class="exam-progress">
+        <div class="progress-info">
+          <span>Your progress</span>
+          <strong id="count">0 of ${n} answered</strong>
+        </div>
+        <progress id="prog" max="${n}" value="0"></progress>
+      </section>
+
+      <div class="exam-layout">
+
+        <main class="question-card">
+          <div class="question-top">
+            <span class="question-label">QUESTION</span>
+            <span class="question-number" id="questionNumber"></span>
+          </div>
+
+          <div id="q"></div>
+
+          <div class="controls">
+            <button id="prev" class="control-btn">← Previous</button>
+            <button id="flag" class="flag-btn"></button>
+            <button id="next" class="control-btn next-btn">Next →</button>
+          </div>
+        </main>
+
+        <aside class="navigator-card">
+          <div class="navigator-heading">
+            <h3>Question navigator</h3>
+            <span>${n} questions</span>
+          </div>
+
+          <div class="nums" id="nums"></div>
+
+          <div class="navigator-legend">
+            <span><i class="legend-answered"></i> Answered</span>
+            <span><i class="legend-marked"></i> Marked</span>
+            <span><i class="legend-current"></i> Current</span>
+          </div>
+
+          <button class="submit-btn" id="submit">Submit exam →</button>
+
+          <p class="submit-note">
+            Review your answers before submitting.
+          </p>
+        </aside>
+
+      </div>
+
+      <footer class="exam-footer">
+        <strong>Digi-Bridge</strong>
+        <span>Learn • Practice • Build</span>
+      </footer>
+
+    </div>
+
+    <dialog id="dlg" class="confirm-dialog">
+      <div class="dialog-icon">?</div>
+      <h2>Submit your exam?</h2>
+      <p id="msg"></p>
+      <div class="dialog-actions">
+        <button id="no" class="control-btn">Keep working</button>
+        <button class="submit-btn" id="yes">Submit exam</button>
+      </div>
+    </dialog>
+  `;
+
+  function draw() {
     const x = QUESTIONS[i];
-    $("q").innerHTML = `<small>Question ${i+1} of ${n} (${level})</small><h3>${esc(x.q)}</h3>` +
-      x.options.map((o,k) => {
-        const state = !shown[i] ? "" : k===x.answer ? "right" : picked[i]===k ? "wrong" : "";
-        const sign = state === "right" ? "✓" : state === "wrong" ? "✗" : "";
-        return `<button class="opt ${state}" data-k="${k}"><span>${"ABCD"[k]}. ${esc(o)}</span><b>${sign}</b></button>`;
-      }).join("") +
-      (shown[i] ? `<p role="status" style="margin-top:14px"><b>${picked[i]===x.answer ? "Correct." : "Not correct. Answer: " + "ABCD"[x.answer] + "."}</b> ${esc(x.why)}</p>` : "");
-    $("q").querySelectorAll(".opt").forEach(b => { b.disabled = shown[i]; b.onclick = () => { picked[i] = +b.dataset.k; shown[i] = true; draw(); }; });
-    $("nums").innerHTML = QUESTIONS.map((_,k) => `<button class="${marked[k]?"mark-q":picked[k]!==null?"ans":""} ${k===i?"now":""}" data-k="${k}">${k+1}</button>`).join("");
-    $("nums").querySelectorAll("button").forEach(b => b.onclick = () => { i = +b.dataset.k; draw(); });
+
+    $("questionNumber").textContent = `${i + 1} / ${n}`;
+
+    $("q").innerHTML = `
+      <small class="question-category">${level} · Question ${i + 1}</small>
+      <h2 class="question-text">${esc(x.q)}</h2>
+
+      <div class="options-list">
+        ${x.options.map((o, k) => {
+          const state = !shown[i]
+            ? ""
+            : k === x.answer
+              ? "right"
+              : picked[i] === k
+                ? "wrong"
+                : "";
+
+          const sign = state === "right"
+            ? "✓"
+            : state === "wrong"
+              ? "✕"
+              : "";
+
+          return `
+            <button class="opt ${state}" data-k="${k}">
+              <span class="option-letter">${"ABCD"[k]}</span>
+              <span class="option-text">${esc(o)}</span>
+              <b class="option-sign">${sign}</b>
+            </button>
+          `;
+        }).join("")}
+      </div>
+
+      ${shown[i] ? `
+        <div class="answer-feedback ${picked[i] === x.answer ? "feedback-right" : "feedback-wrong"}">
+          <strong>
+            ${picked[i] === x.answer
+              ? "✓ Correct answer!"
+              : "✕ Not quite. The correct answer is " + "ABCD"[x.answer] + "."}
+          </strong>
+          <p>${esc(x.why)}</p>
+        </div>
+      ` : ""}
+    `;
+
+    $("q").querySelectorAll(".opt").forEach(b => {
+      b.disabled = shown[i];
+
+      b.onclick = () => {
+        picked[i] = Number(b.dataset.k);
+        shown[i] = true;
+        draw();
+      };
+    });
+
+    $("nums").innerHTML = QUESTIONS.map((_, k) => `
+      <button
+        class="${marked[k] ? "mark-q" : picked[k] !== null ? "ans" : ""} ${k === i ? "now" : ""}"
+        data-k="${k}"
+        aria-label="Question ${k + 1}"
+      >${k + 1}</button>
+    `).join("");
+
+    $("nums").querySelectorAll("button").forEach(b => {
+      b.onclick = () => {
+        i = Number(b.dataset.k);
+        draw();
+      };
+    });
+
     const c = picked.filter(p => p !== null).length;
+
     $("count").textContent = `${c} of ${n} answered`;
     $("prog").value = c;
+
     $("prev").disabled = i === 0;
-    $("next").disabled = i === n-1;
-    $("flag").textContent = marked[i] ? "🚩 Marked" : "⚑ Mark";
+    $("next").disabled = i === n - 1;
+
+    $("flag").textContent = marked[i] ? "🚩 Marked" : "⚑ Mark for review";
     $("flag").setAttribute("aria-pressed", marked[i]);
   }
-  function tick(){
-    const s = Math.max(0, Math.ceil((end - Date.now())/1000));
-    $("time").textContent = `${Math.floor(s/60)}:${String(s%60).padStart(2,"0")}`;
+
+  function tick() {
+    const s = Math.max(0, Math.ceil((end - Date.now()) / 1000));
+
+    $("time").textContent =
+      `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+
     if (s === 0) finish();
   }
-  function finish(){
+
+  function finish() {
     if (done) return;
-    done = true; clearInterval(timer);
-    const right = QUESTIONS.filter((x,k) => picked[k] === x.answer).length;
+
+    done = true;
+    clearInterval(timer);
+
+    const right = QUESTIONS.filter((x, k) => picked[k] === x.answer).length;
     const blank = picked.filter(p => p === null).length;
+    const incorrect = n - right - blank;
     const pct = Math.round(right / n * 100);
+
     store.set(`score-${UNIT}-${ROUND}`, pct);
-    const tried = [1,2,3,4,5,6].filter(r => store.get(`score-${UNIT}-${r}`) !== null).length;
+
+    const tried = [1, 2, 3, 4, 5, 6]
+      .filter(r => store.get(`score-${UNIT}-${r}`) !== null).length;
+
     store.set(`progress-unit-${UNIT}`, Math.round(tried / 6 * 100));
-    const word = pct >= 80 ? "Excellent work." : pct >= 50 ? "Good effort. Review your mistakes." : "Keep practicing. Study the explanations.";
-    app.innerHTML = `<div class="box" style="text-align:center"><h1>Your result</h1>
-      <div class="ring" style="--p:${pct}"><b>${pct}%</b></div><p>${word}</p>
-      <p>Score: ${right}/${n}. Correct: ${right}. Incorrect: ${n-right-blank}. Unanswered: ${blank}.</p>
-      <a class="btn" href="index.html">Back to rounds</a></div><h2 style="margin-top:28px">Answer review</h2><button id="only">Show only mistakes</button>` +
-      QUESTIONS.map((x,k) => `<div class="box review ${picked[k]===x.answer?"ok":""}"><b>${k+1}. ${esc(x.q)}</b>
-        <p>Your answer: ${picked[k]===null ? "Not answered" : esc(x.options[picked[k]])}</p>
-        <p>Correct answer: ${esc(x.options[x.answer])}</p><p>${esc(x.why)}</p>
-        <small>Level: ${level}. Source: ${esc(x.source || "not given")}</small></div>`).join("");
+
+    const word = pct >= 80
+      ? "Excellent work! Keep challenging yourself."
+      : pct >= 50
+        ? "Good effort! Review your mistakes and improve."
+        : "Keep practicing. Every attempt helps you learn.";
+
+    app.innerHTML = `
+      <div class="exam-page result-page">
+
+        <header class="exam-header">
+          <a class="exam-brand" href="../index.html">
+            <span class="exam-logo">DB</span>
+            <span>Digi-Bridge<small>LOGIC & CRITICAL THINKING</small></span>
+          </a>
+          <a class="back-link" href="index.html">← All rounds</a>
+        </header>
+
+        <section class="result-card">
+          <span class="eyebrow">EXAM COMPLETED</span>
+          <h1>Your performance</h1>
+
+          <div class="ring" style="--p:${pct}">
+            <b>${pct}%</b>
+          </div>
+
+          <h2>${word}</h2>
+
+          <div class="result-stats">
+            <div><strong>${right}</strong><span>Correct</span></div>
+            <div><strong>${incorrect}</strong><span>Incorrect</span></div>
+            <div><strong>${blank}</strong><span>Unanswered</span></div>
+          </div>
+
+          <p class="result-score">Final score: ${right} out of ${n}</p>
+
+          <a class="submit-btn result-back" href="index.html">
+            Back to rounds →
+          </a>
+        </section>
+
+        <section class="review-section">
+          <div class="review-heading">
+            <div>
+              <span class="eyebrow">LEARN FROM YOUR ATTEMPT</span>
+              <h2>Answer review</h2>
+            </div>
+            <button id="only" class="filter-btn">Show only mistakes</button>
+          </div>
+
+          ${QUESTIONS.map((x, k) => `
+            <article class="review ${picked[k] === x.answer ? "ok" : ""}">
+              <div class="review-top">
+                <strong>Question ${k + 1}</strong>
+                <span>${picked[k] === x.answer ? "✓ Correct" : "Review needed"}</span>
+              </div>
+
+              <h3>${esc(x.q)}</h3>
+
+              <p><strong>Your answer:</strong>
+                ${picked[k] === null ? "Not answered" : esc(x.options[picked[k]])}
+              </p>
+
+              <p><strong>Correct answer:</strong>
+                ${esc(x.options[x.answer])}
+              </p>
+
+              <div class="review-explanation">
+                <strong>Explanation</strong>
+                <p>${esc(x.why)}</p>
+              </div>
+
+              <small>Level: ${level} · Source: ${esc(x.source || "Not given")}</small>
+            </article>
+          `).join("")}
+        </section>
+
+        <footer class="exam-footer">
+          <strong>Digi-Bridge</strong>
+          <span>Learn • Practice • Build</span>
+        </footer>
+
+      </div>
+    `;
+
     $("only").onclick = () => {
       const hide = $("only").textContent === "Show only mistakes";
-      document.querySelectorAll(".review.ok").forEach(e => e.hidden = hide);
-      $("only").textContent = hide ? "Show all answers" : "Show only mistakes";
+
+      document.querySelectorAll(".review.ok").forEach(e => {
+        e.hidden = hide;
+      });
+
+      $("only").textContent = hide
+        ? "Show all answers"
+        : "Show only mistakes";
     };
-    scrollTo(0,0);
+
+    scrollTo(0, 0);
   }
-  $("prev").onclick = () => { i--; draw(); };
-  $("next").onclick = () => { i++; draw(); };
-  $("flag").onclick = () => { marked[i] = !marked[i]; draw(); };
+
+  $("prev").onclick = () => {
+    if (i > 0) {
+      i--;
+      draw();
+    }
+  };
+
+  $("next").onclick = () => {
+    if (i < n - 1) {
+      i++;
+      draw();
+    }
+  };
+
+  $("flag").onclick = () => {
+    marked[i] = !marked[i];
+    draw();
+  };
+
   $("submit").onclick = () => {
-    $("msg").textContent = `Submit now? ${picked.filter(p => p === null).length} unanswered.`;
+    $("msg").textContent =
+      `You have ${picked.filter(p => p === null).length} unanswered questions.`;
+
     $("dlg").showModal();
   };
+
   $("no").onclick = () => $("dlg").close();
-  $("yes").onclick = () => { $("dlg").close(); finish(); };
-  onbeforeunload = e => { if (!done) e.preventDefault(); };
-  const timer = setInterval(tick, 500);
-  tick(); draw();
+
+  $("yes").onclick = () => {
+    $("dlg").close();
+    finish();
+  };
+
+  window.onbeforeunload = e => {
+    if (!done) {
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  };
+
+  timer = setInterval(tick, 500);
+  tick();
+  draw();
 }
