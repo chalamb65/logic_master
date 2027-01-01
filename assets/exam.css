@@ -350,6 +350,19 @@
   border-radius: 14px;
 }
 
+/* Timer status colors */
+.timer-card.timer-paused .timer-info small {
+  color: #b78316;
+}
+
+.timer-card.timer-warning .timer-info small {
+  color: #d28b00;
+}
+
+.timer-card.timer-danger .timer-info small {
+  color: #dc3f4d;
+}
+
 .timer-card span {
   display: block;
   font-size: .65rem;
@@ -1065,5 +1078,84 @@
 
   .dialog-actions {
     flex-direction: column;
+  }
+}
+/* ==========================================
+   TIMER PAUSE / RESUME
+========================================== */
+
+.timer-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  text-align: left;
+}
+
+.timer-info {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.timer-info strong {
+  margin-top: 3px;
+}
+
+.timer-info small {
+  color: var(--exam-muted);
+  font-size: .7rem;
+  font-weight: 700;
+}
+
+.timer-pause {
+  padding: 10px 16px;
+  border: 1px solid var(--exam-blue);
+  border-radius: 9px;
+  background: var(--exam-blue);
+  color: white;
+  font-weight: 800;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: .2s ease;
+}
+
+.timer-pause:hover {
+  background: #1744d5;
+}
+
+.timer-card.timer-paused {
+  border-color: var(--exam-gold);
+  background: #e9a92312;
+}
+
+.timer-card.timer-paused strong {
+  color: var(--exam-gold);
+}
+
+.timer-card.timer-warning {
+  border-color: #e9a923;
+}
+
+.timer-card.timer-warning strong {
+  color: #d28b00;
+}
+
+.timer-card.timer-danger {
+  border-color: #dc3f4d;
+  background: #dc3f4d0c;
+}
+
+.timer-card.timer-danger strong {
+  color: #dc3f4d;
+}
+
+@media (max-width: 600px) {
+  .timer-card {
+    gap: 10px;
+  }
+
+  .timer-pause {
+    padding: 10px 13px;
   }
 }
