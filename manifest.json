@@ -2,7 +2,7 @@
 {
   "id": "./index.html",
   "name": "Digi-Bridge Logic Master",
-  "short_name": "DB Logic",
+  "short_name": "Digi_Bridge App",
   "description": "Practice Logic and Critical Thinking with Digi-Bridge.",
   "start_url": "./index.html",
   "scope": "./",
