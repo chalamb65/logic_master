@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "db-logic-master-v1";
+const CACHE_NAME = "db-logic-master-v2";
 
 const FILES_TO_CACHE = [
   "./",
@@ -12,6 +11,7 @@ const FILES_TO_CACHE = [
   "./assets/app.js",
   "./assets/exam.js",
   "./assets/logo.png",
+  "./assets/install.js",
 
   // Unit 4
   "./unit-4/index.html",
@@ -41,7 +41,7 @@ const FILES_TO_CACHE = [
   "./unit-6/round6.html"
 ];
 
-// Install: cache the application files
+// INSTALL
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -50,20 +50,22 @@ self.addEventListener("install", event => {
   );
 });
 
-// Activate: remove old caches
+// ACTIVATE
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys
-          .filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
+    caches.keys()
+      .then(keys =>
+        Promise.all(
+          keys
+            .filter(key => key !== CACHE_NAME)
+            .map(key => caches.delete(key))
+        )
       )
-    ).then(() => self.clients.claim())
+      .then(() => self.clients.claim())
   );
 });
 
-// Fetch: serve cached files when offline
+// FETCH: NETWORK FIRST
 self.addEventListener("fetch", event => {
   const request = event.request;
 
@@ -71,32 +73,43 @@ self.addEventListener("fetch", event => {
 
   const url = new URL(request.url);
 
+  // Ignore external websites
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
-    caches.match(request).then(cachedResponse => {
-      if (cachedResponse) return cachedResponse;
-
-      return fetch(request).then(response => {
-        if (response.ok) {
+    fetch(request, { cache: "no-cache" })
+      .then(response => {
+        if (response.ok && response.type === "basic") {
           const copy = response.clone();
 
-          caches.open(CACHE_NAME).then(cache => {
-            cache.put(request, copy);
-          });
+          caches.open(CACHE_NAME)
+            .then(cache => cache.put(request, copy));
         }
 
         return response;
-      }).catch(() => {
+      })
+      .catch(async () => {
+        // Use cached version if offline
+        const cached = await caches.match(request);
+
+        if (cached) return cached;
+
+        // Offline homepage fallback
         if (request.mode === "navigate") {
-          return caches.match("./index.html");
+          const homepage = await caches.match("./index.html");
+
+          if (homepage) return homepage;
         }
 
-        return new Response("You are offline and this resource is not cached.", {
-          status: 503,
-          headers: { "Content-Type": "text/plain" }
-        });
-      });
-    })
+        return new Response(
+          "You are offline and this resource is not available.",
+          {
+            status: 503,
+            headers: {
+              "Content-Type": "text/plain"
+            }
+          }
+        );
+      })
   );
 });
